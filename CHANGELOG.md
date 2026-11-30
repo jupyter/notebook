@@ -66,29 +66,22 @@ class="jp-screenshot">
 - Read-only Markdown cells now stay rendered when you double-click them or press Enter. The "Show editor for read-only Markdown cells" setting brings back the read-only editor.
 - The text box that `input()` opens below a running cell now has the same style as the text inputs of ipywidgets.
 - Undoing the deletion of a cell that finished running in the meantime now brings the cell back as it was when you deleted it. A notification offers to show the outputs that arrived since.
-- Searching a notebook now highlights the current match inside rendered Markdown cells, without opening their editor.
 - The maximum height of outputs with scrolling enabled can now be changed with the "Scrolled output max height" setting of the Notebook, for example to `400px` or `50vh` (`24em` by default).
-- Saving with Ctrl + S (or Cmd + S on macOS) while editing metadata in the Notebook Tools now saves the metadata edits too, instead of losing them.
 - The notebook toolbar can now be hidden with `View` -> `Show Toolbar`. The choice is not saved, so the toolbar shows again after a reload.
 
 ### Markdown and math
 
 - Math is now rendered with MathJax 4.1. In display math, `\\` starts a new line again, and long inline formulas wrap at the edge of the cell.
 - The search now highlights matches inside rendered formulas.
-- Multiline `$$` math blocks in Markdown cells are now syntax-highlighted as LaTeX.
-- Mermaid diagrams are now redrawn when you switch between a light and a dark theme.
 
 ### Performance
 
 - Large and streamed text outputs, such as Python logging messages, now render much faster. Disabling the "Incremental autolinking" setting of the HTML Sanitizer turns the new rendering off.
 - Disabled extensions are no longer loaded at startup.
-- Translations are no longer requested for English, and the export formats are requested only after the notebook has loaded, so notebooks open sooner.
-- Editing a cell in a large notebook now takes less time.
 
 ### Terminal enhancements
 
 - A terminal created with `New` -> `Terminal` in the file browser now starts in the folder that the file browser shows.
-- The terminal now uses xterm.js 6. Without WebGL, it falls back to the DOM renderer, because xterm.js 6 no longer includes the canvas renderer.
 - Hyperlinks that programs print with the OSC 8 escape sequence now ask for confirmation in a dialog, and open only `http` and `https` targets. Right-clicking a link offers "Copy Link Address".
 
 ### File browser enhancements
@@ -121,10 +114,6 @@ The plugin list of the Settings Editor can now be reached with Tab and browsed w
 - `Help` -> `About Jupyter` now opens a dialog about Project Jupyter, instead of the jupyter.org website.
 - The `View` -> `Text Editor Syntax Highlighting` menu now shows only in the file editor.
 - The `--expose-app-in-browser` and `--custom-css` command line flags of `jupyter notebook` now take effect.
-- More texts of the user interface, such as the kernel status, can now be translated.
-- Julia code is syntax-highlighted with a new grammar, `@plutojl/lang-julia` from the Pluto.jl project.
-- Image outputs now respect the height set in their metadata, as with `Image("plot.png", width=300, height=30)` in IPython.
-- The file conflict dialog now names its button "Reload from Disk" instead of "Revert".
 
 ### Breaking changes
 
