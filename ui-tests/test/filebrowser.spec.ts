@@ -147,9 +147,8 @@ test.describe('File Browser', () => {
     page,
     tmpPath,
   }) => {
-    const treeUrl = new URL(page.url());
-    treeUrl.searchParams.set('notebookStartsKernel', 'false');
-    await page.goto(treeUrl.toString());
+    await galata.Mock.mockPageConfig(page, { notebookStartsKernel: false });
+    await page.reload();
 
     const notebookPath = `${tmpPath}/empty.ipynb`;
     let notebook: Page | null = null;

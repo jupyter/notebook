@@ -119,7 +119,7 @@
     "@lezer/common": "~1.5.0",
     "@lezer/highlight": "~1.2.0",
     "@lumino/algorithm": "~2.0.5",
-    "@lumino/application": "~2.4.11",
+    "@lumino/application": "~2.4.12",
     "@lumino/commands": "~2.3.4",
     "@lumino/coreutils": "~2.2.3",
     "@lumino/disposable": "~2.1.6",
@@ -129,7 +129,7 @@
     "@lumino/properties": "~2.0.5",
     "@lumino/signaling": "~2.1.6",
     "@lumino/virtualdom": "~2.0.5",
-    "@lumino/widgets": "~2.10.0",
+    "@lumino/widgets": "~2.11.0",
     "react": "~18.2.0",
     "react-dom": "~18.2.0",
     "yjs": "~13.6.8"
