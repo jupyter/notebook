@@ -12,86 +12,121 @@ upgrading `notebook`.
 Use `pip install pip --upgrade` to upgrade pip. Check pip version with
 `pip --version`.
 
-## v7.6
+## v7.7
 
-Jupyter Notebook 7.6 is based on JupyterLab 4.6, and includes a number of new features, bug fixes, and enhancements for extension developers. This release is compatible with extensions supporting JupyterLab 4.0. Extension authors are recommended to consult the [Extension Migration Guide](https://jupyterlab.readthedocs.io/en/latest/extension/extension_migration.html#jupyterlab-4-5-to-4-6) which lists deprecations and changes to the public API.
+Jupyter Notebook 7.7 is based on JupyterLab 4.7, and includes a number of new features, bug fixes, and enhancements for extension developers. This release is compatible with extensions supporting JupyterLab 4.0. Extension authors are recommended to consult the [Extension Migration Guide](https://jupyterlab.readthedocs.io/en/latest/extension/extension_migration.html#jupyterlab-4-6-to-4-7) which lists deprecations and changes to the public API.
 
-Below are a few highlights for this new release. Most of the new features and improvements come from the update to JupyterLab 4.6, although they may not all be supported in Notebook 7.6.
+Below are a few highlights for this new release. Most of the new features and improvements come from the update to JupyterLab 4.7, although they may not all be supported in Notebook 7.7.
 
-For reference you may have a look at the [JupyterLab 4.6 changelog](https://jupyterlab.readthedocs.io/en/latest/getting_started/changelog.html#v4-6) to learn more.
+For reference you may have a look at the [JupyterLab 4.7 changelog](https://jupyterlab.readthedocs.io/en/latest/getting_started/changelog.html#v4-7) to learn more.
 
-### Scratchpad console
+### Help in the bottom panel
 
-A scratchpad console can now be opened next to a notebook, sharing the same kernel. This makes it easy to run quick experiments or inspect variables without modifying the notebook itself.
+The help that IPython shows for `object?` and `object??` now opens in a panel at the bottom of the notebook, as in the classic notebook, instead of in the cell output.
 
-The scratchpad console can be opened from the `File` -> `New` -> `Scratchpad console` menu, from the command palette, or with the Ctrl + B (or Cmd + B on macOS) keyboard shortcut, which toggles the console panel.
+To show the help in the cell output again, disable the "Show Help in Bottom Panel" setting of the Notebook in the Settings Editor. The [Help Pager documentation](https://jupyter-notebook.readthedocs.io/en/latest/pager.html) has more information.
 
-<img alt="A notebook with a scratchpad console opened in the right side panel, evaluating an expression that uses the variables defined in the notebook"
-src="https://raw.githubusercontent.com/jupyter/notebook/main/docs/source/_static/changelog_assets/7.6-scratchpad-console.webp"
+<img alt="A notebook with the signature and the docstring of statistics.median shown in a Help panel at the bottom of the page"
+src="https://raw.githubusercontent.com/jupyter/notebook/main/docs/source/_static/changelog_assets/7.7-help-bottom-panel.webp"
 class="jp-screenshot">
 
-### Confirmation dialog when closing and shutting down a notebook
+### View-only notebooks
 
-The "Close and Shut Down Notebook" command now asks for confirmation before closing the browser tab and shutting down the kernel. The confirmation prompt can be disabled in the Settings Editor with the "Prompt for confirmation before closing and shutting down" setting.
+Notebooks opened from files that are not writable are now shown in view-only mode. They can be read, searched and copied, but not edited or run, and no kernel starts for them. To run the code, use `File` -> `Save Notebook As…` to save a copy.
 
-<img alt="Confirmation dialog asking to confirm before shutting down the notebook, with Cancel and Shut Down buttons"
-src="https://raw.githubusercontent.com/jupyter/notebook/main/docs/source/_static/changelog_assets/7.6-close-and-shutdown.webp"
+<img alt="A notebook in view-only mode whose toolbar shows only the save and copy buttons, a disabled cell type selector, No Kernel and the notebook is read-only indicator"
+src="https://raw.githubusercontent.com/jupyter/notebook/main/docs/source/_static/changelog_assets/7.7-view-only-notebook.webp"
+class="jp-screenshot">
+
+### Opening notebooks without a kernel
+
+A notebook can now be opened without starting a kernel. In the file browser, right-click the notebook and select `Open With` -> `Notebook (no kernel)`. This is useful to read or edit a notebook without running it, for example when its kernel is not installed. To start a kernel later, use `Kernel` -> `Change Kernel…`.
+
+Links can do the same with the `kernel=none` query parameter, for example `/notebooks/analysis.ipynb?kernel=none`.
+
+<img alt="The context menu of a notebook in the file browser, with the Open With submenu listing Notebook, Editor, JSON and Notebook (no kernel)"
+src="https://raw.githubusercontent.com/jupyter/notebook/main/docs/source/_static/changelog_assets/7.7-open-without-kernel.webp"
+class="jp-screenshot">
+
+### Recently used commands
+
+While its search field is empty, the command palette now lists the commands that you recently ran from it at the top. To open the command palette, use `View` -> `Activate Command Palette`, or press Ctrl + Shift + C (or Cmd + Shift + C on macOS).
+
+The "Maximum Number of Recently Used Commands" setting of the Command Palette sets how many commands it keeps (5 by default, 0 turns the list off), and the "Clear Recently Used Commands" command clears the list.
+
+<img alt="The command palette with Run All Cells, Clear Outputs of All Cells and Show Line Numbers at the top, each with a recently used badge"
+src="https://raw.githubusercontent.com/jupyter/notebook/main/docs/source/_static/changelog_assets/7.7-command-palette-recent.webp"
 class="jp-screenshot">
 
 ### Notebook improvements
 
-- The cell toolbar delete button now shows a confirmation dialog to prevent accidental deletion. The "Do not ask me again" preference is persisted in the Cell Toolbar settings. The `D`, `D` keyboard shortcut is unaffected.
-- A new "Paste code cells without output" setting strips outputs and execution counts from code cells when pasting, producing clean cells without outputs which may be stale or untrusted.
-- Copy, cut, and paste text commands have been added to the notebook context menu. This feature requires permission to access the clipboard and may not work in Firefox depending on version and additional restrictions.
-- Two new navigation commands, "Select Last Modified Cell" and "Select Next Modified Cell", allow jumping back and forward through recently edited cells. They are available from the command palette and as buttons in the Table of Contents toolbar.
-- Pressing Ctrl + B (or Cmd + B on macOS) while editing a Markdown cell wraps the selected text in bold formatting.
-- When exporting a notebook as HTML via `File` -> `Save and Export Notebook As` -> `HTML`, a dialog now asks whether to sanitize the HTML output before download.
+- Notebooks can now be locked to their kernel, so that the kernel is not changed by mistake. Check "Lock kernel choice" in the `Kernel` -> `Change Kernel…` dialog, or set "Notebook kernel" to "Locked" in the Common Tools section of `View` -> `Right Sidebar` -> `Show Notebook Tools`. Kernel locking is experimental: the name and meaning of the `kernel_lock` metadata field may change, depending on the discussion in [jupyter/nbformat#433](https://github.com/jupyter/nbformat/issues/433).
+- The Common Tools section of the Notebook Tools now shows the ID of the active cell, with buttons to copy the ID or a link to the cell.
+- Read-only cells can now show a lock icon in the cell toolbar. Clicking the icon offers to make the cell editable. To show it, enable the "Show lock icon for read-only cells" setting of the Notebook.
+- Read-only Markdown cells now stay rendered when you double-click them or press Enter. The "Show editor for read-only Markdown cells" setting brings back the read-only editor.
+- The text box that `input()` opens below a running cell now has the same style as the text inputs of ipywidgets.
+- Undoing the deletion of a cell that finished running in the meantime now brings the cell back as it was when you deleted it. A notification offers to show the outputs that arrived since.
+- Searching a notebook now highlights the current match inside rendered Markdown cells, without opening their editor.
+- The maximum height of outputs with scrolling enabled can now be changed with the "Scrolled output max height" setting of the Notebook, for example to `400px` or `50vh` (`24em` by default).
+- Saving with Ctrl + S (or Cmd + S on macOS) while editing metadata in the Notebook Tools now saves the metadata edits too, instead of losing them.
 
-### File browser enhancements
+### Markdown and math
 
-The breadcrumbs now support direct path editing with tab completion. Clicking the area behind the breadcrumbs opens an editable text field where pressing Tab completes the longest common prefix of matching subdirectories.
+- Math is now rendered with MathJax 4.1. In display math, `\\` starts a new line again, and long inline formulas wrap at the edge of the cell.
+- The search now highlights matches inside rendered formulas.
+- Multiline `$$` math blocks in Markdown cells are now syntax-highlighted as LaTeX.
+- Mermaid diagrams are now redrawn when you switch between a light and a dark theme.
 
-<img alt="The file browser showing an editable breadcrumb input field with a completion dropdown listing subdirectory names"
-src="https://raw.githubusercontent.com/jupyter/notebook/main/docs/source/_static/changelog_assets/7.6-editable-breadcrumbs.webp"
-class="jp-screenshot">
+### Performance
 
-- A new "Date Created" column can be enabled via the settings or by right-clicking the column headers. The latest `jupyter-server` (`v2.18`+) is required for accurate values across operating systems.
-- A new "Open in Terminal" option in the context menu opens a terminal navigated to the selected directory.
-- Additional improvements include a configurable file name sort order and automatic clearing of the file filter when changing directories.
-
-### Debugger improvements
-
-An overlay with continue, step and stop buttons has been added, easing the control of the debugger steps. The Kernel Sources filter has been moved to the toolbar and now supports live filtering, making it easier to search through kernel source files while debugging.
-
-### Keyboard shortcuts
-
-- Shortcuts can now be added from the Keyboard Shortcuts editor for any command, without having to write JSON in the Advanced Settings Editor.
-- "Find and Replace" has been added to the Edit menu with the Ctrl + H (or Cmd + H on macOS) keyboard shortcut.
-- Ctrl + Y has been added as a redo shortcut on Windows and Linux.
-- Pressing the 1 to 6 keys will no longer convert a focused code or raw cell to Markdown, avoiding accidental conversions. These shortcuts continue working on Markdown cells, switching the heading level.
-
-### Inline completion enhancements
-
-Inline completion suggestions can now be rendered with syntax highlighting that matches the active editor language, with the "Ghost text syntax highlighting" setting. Ghost text is now also shown for all active cursors in a multi-cursor editing session.
+- Large and streamed text outputs, such as Python logging messages, now render much faster. Disabling the "Incremental autolinking" setting of the HTML Sanitizer turns the new rendering off.
+- Disabled extensions are no longer loaded at startup.
+- Translations are no longer requested for English, and the export formats are requested only after the notebook has loaded, so notebooks open sooner.
+- Editing a cell in a large notebook now takes less time.
 
 ### Terminal enhancements
 
-Pressing Shift + Enter in the terminal now inserts a newline without executing the current line.
+- A terminal created with `New` -> `Terminal` in the file browser now starts in the folder that the file browser shows.
+- The terminal now uses xterm.js 6. Without WebGL, it falls back to the DOM renderer, because xterm.js 6 no longer includes the canvas renderer.
+- Hyperlinks that programs print with the OSC 8 escape sequence now ask for confirmation in a dialog, and open only `http` and `https` targets. Right-clicking a link offers "Copy Link Address".
+
+### File browser enhancements
+
+"Paste" (Ctrl + V) now pastes into the selected folder, or into the folder that the file browser shows when no folder is selected.
+
+### Debugger improvements
+
+The Kernel Sources panel now shows the modules as a tree grouped by package, with "Open" and "Copy Path" in the context menu. The new "Hide the kernel's own sources" setting of the Debugger hides the modules that the kernel loads for itself, such as IPython and debugpy. Completions in the Debug Console are now faster and work in kernels for other languages.
+
+### Keyboard shortcuts
+
+- In R editors, Alt + - inserts `<-` and Ctrl + Shift + M inserts `%>%` (Option + - and Cmd + Shift + M on macOS).
+- When no shortcut uses Tab, for example after you disable the completer shortcuts, Tab now inserts a tab or indents the line instead of moving the focus out of the editor.
 
 ### Keyboard navigation and accessibility
 
-The terminal no longer traps keyboard focus, allowing users to move focus away with the keyboard. Focus is now correctly restored after closing the command palette. Toolbar buttons now correctly reflect their pressed state for screen readers. The Keyboard Shortcuts settings panel has been updated to improve accessibility, and focus indicators have been improved across the interface.
+The plugin list of the Settings Editor can now be reached with Tab and browsed with the arrow keys. In the Keyboard Shortcuts settings, each shortcut and the buttons next to it can now be reached with the keyboard. Screen readers now announce the menu entries that can be checked as checkboxes. On touch screens, menus respond to taps again.
+
+### Server and deployment
+
+- Jupyter Notebook now stops at startup when `jupyter_config.py` or `jupyter_lab_config.py` has an error, instead of starting without that file. To keep the old behavior, set `LabApp.raise_config_file_errors` to `False` on the command line or in `jupyter_server_config.py`.
+- A `/tree` URL can now choose the viewer of the file with the `open-with` query parameter, for example `/tree/notebook.ipynb?open-with=json`. See [Opening a file with another viewer](https://jupyter-notebook.readthedocs.io/en/latest/notebook.html#opening-a-file-with-another-viewer) for more information.
+- The extension manager, the plugin manager and the build API now check the authorizer of Jupyter Server. A custom authorizer that denies unknown resources must now allow `jupyterlab:extensions`, `jupyterlab:plugins` and `jupyterlab:build`.
+- A package name in `disabledExtensions` now disables all plugins of the package, including those whose ID does not start with the package name. To disable only some of them, list their plugin IDs instead of the package name.
 
 ### Other improvements
 
-- The "Launch Jupyter Notebook File Browser" command has been moved from the Help menu to the View menu.
-- Autocompletion heuristics were improved; the autocompletion (which remains opt-in) should no longer trigger in unexpected scenarios.
-- The output scroll overlay collapse icon is now visible regardless of the output size and scroll state.
-- The fonts used across components were standardized, and fonts specified by themes or overrides are respected in every component of the application.
+- `Help` -> `About Jupyter` now opens a dialog about Project Jupyter, instead of the jupyter.org website.
+- The `View` -> `Text Editor Syntax Highlighting` menu now shows only in the file editor.
+- The `--expose-app-in-browser` and `--custom-css` command line flags of `jupyter notebook` now take effect.
+- More texts of the user interface, such as the kernel status, can now be translated.
+- Julia code is syntax-highlighted with a new grammar, `@plutojl/lang-julia` from the Pluto.jl project.
+- Image outputs now respect the height set in their metadata, as with `Image("plot.png", width=300, height=30)` in IPython.
+- The file conflict dialog now names its button "Reload from Disk" instead of "Revert".
 
 ### Breaking changes
 
-Python 3.9 support has been dropped in this release.
+Python 3.10 support has been dropped in this release. Jupyter Notebook 7.7 requires Python 3.11 or newer.
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
@@ -289,6 +324,87 @@ See [our definition of contributors](https://github-activity.readthedocs.io/en/l
 ([GitHub contributors page for this release](https://github.com/jupyter/notebook/graphs/contributors?from=2026-06-18&to=2026-07-06&type=c))
 
 @goelakash ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3Agoelakash+updated%3A2026-06-18..2026-07-06&type=Issues)) | @jasongrout ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3Ajasongrout+updated%3A2026-06-18..2026-07-06&type=Issues)) | @jtpio ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3Ajtpio+updated%3A2026-06-18..2026-07-06&type=Issues)) | @krassowski ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3Akrassowski+updated%3A2026-06-18..2026-07-06&type=Issues))
+
+## v7.6
+
+Jupyter Notebook 7.6 is based on JupyterLab 4.6, and includes a number of new features, bug fixes, and enhancements for extension developers. This release is compatible with extensions supporting JupyterLab 4.0. Extension authors are recommended to consult the [Extension Migration Guide](https://jupyterlab.readthedocs.io/en/latest/extension/extension_migration.html#jupyterlab-4-5-to-4-6) which lists deprecations and changes to the public API.
+
+Below are a few highlights for this new release. Most of the new features and improvements come from the update to JupyterLab 4.6, although they may not all be supported in Notebook 7.6.
+
+For reference you may have a look at the [JupyterLab 4.6 changelog](https://jupyterlab.readthedocs.io/en/latest/getting_started/changelog.html#v4-6) to learn more.
+
+### Scratchpad console
+
+A scratchpad console can now be opened next to a notebook, sharing the same kernel. This makes it easy to run quick experiments or inspect variables without modifying the notebook itself.
+
+The scratchpad console can be opened from the `File` -> `New` -> `Scratchpad console` menu, from the command palette, or with the Ctrl + B (or Cmd + B on macOS) keyboard shortcut, which toggles the console panel.
+
+<img alt="A notebook with a scratchpad console opened in the right side panel, evaluating an expression that uses the variables defined in the notebook"
+src="https://raw.githubusercontent.com/jupyter/notebook/main/docs/source/_static/changelog_assets/7.6-scratchpad-console.webp"
+class="jp-screenshot">
+
+### Confirmation dialog when closing and shutting down a notebook
+
+The "Close and Shut Down Notebook" command now asks for confirmation before closing the browser tab and shutting down the kernel. The confirmation prompt can be disabled in the Settings Editor with the "Prompt for confirmation before closing and shutting down" setting.
+
+<img alt="Confirmation dialog asking to confirm before shutting down the notebook, with Cancel and Shut Down buttons"
+src="https://raw.githubusercontent.com/jupyter/notebook/main/docs/source/_static/changelog_assets/7.6-close-and-shutdown.webp"
+class="jp-screenshot">
+
+### Notebook improvements
+
+- The cell toolbar delete button now shows a confirmation dialog to prevent accidental deletion. The "Do not ask me again" preference is persisted in the Cell Toolbar settings. The `D`, `D` keyboard shortcut is unaffected.
+- A new "Paste code cells without output" setting strips outputs and execution counts from code cells when pasting, producing clean cells without outputs which may be stale or untrusted.
+- Copy, cut, and paste text commands have been added to the notebook context menu. This feature requires permission to access the clipboard and may not work in Firefox depending on version and additional restrictions.
+- Two new navigation commands, "Select Last Modified Cell" and "Select Next Modified Cell", allow jumping back and forward through recently edited cells. They are available from the command palette and as buttons in the Table of Contents toolbar.
+- Pressing Ctrl + B (or Cmd + B on macOS) while editing a Markdown cell wraps the selected text in bold formatting.
+- When exporting a notebook as HTML via `File` -> `Save and Export Notebook As` -> `HTML`, a dialog now asks whether to sanitize the HTML output before download.
+
+### File browser enhancements
+
+The breadcrumbs now support direct path editing with tab completion. Clicking the area behind the breadcrumbs opens an editable text field where pressing Tab completes the longest common prefix of matching subdirectories.
+
+<img alt="The file browser showing an editable breadcrumb input field with a completion dropdown listing subdirectory names"
+src="https://raw.githubusercontent.com/jupyter/notebook/main/docs/source/_static/changelog_assets/7.6-editable-breadcrumbs.webp"
+class="jp-screenshot">
+
+- A new "Date Created" column can be enabled via the settings or by right-clicking the column headers. The latest `jupyter-server` (`v2.18`+) is required for accurate values across operating systems.
+- A new "Open in Terminal" option in the context menu opens a terminal navigated to the selected directory.
+- Additional improvements include a configurable file name sort order and automatic clearing of the file filter when changing directories.
+
+### Debugger improvements
+
+An overlay with continue, step and stop buttons has been added, easing the control of the debugger steps. The Kernel Sources filter has been moved to the toolbar and now supports live filtering, making it easier to search through kernel source files while debugging.
+
+### Keyboard shortcuts
+
+- Shortcuts can now be added from the Keyboard Shortcuts editor for any command, without having to write JSON in the Advanced Settings Editor.
+- "Find and Replace" has been added to the Edit menu with the Ctrl + H (or Cmd + H on macOS) keyboard shortcut.
+- Ctrl + Y has been added as a redo shortcut on Windows and Linux.
+- Pressing the 1 to 6 keys will no longer convert a focused code or raw cell to Markdown, avoiding accidental conversions. These shortcuts continue working on Markdown cells, switching the heading level.
+
+### Inline completion enhancements
+
+Inline completion suggestions can now be rendered with syntax highlighting that matches the active editor language, with the "Ghost text syntax highlighting" setting. Ghost text is now also shown for all active cursors in a multi-cursor editing session.
+
+### Terminal enhancements
+
+Pressing Shift + Enter in the terminal now inserts a newline without executing the current line.
+
+### Keyboard navigation and accessibility
+
+The terminal no longer traps keyboard focus, allowing users to move focus away with the keyboard. Focus is now correctly restored after closing the command palette. Toolbar buttons now correctly reflect their pressed state for screen readers. The Keyboard Shortcuts settings panel has been updated to improve accessibility, and focus indicators have been improved across the interface.
+
+### Other improvements
+
+- The "Launch Jupyter Notebook File Browser" command has been moved from the Help menu to the View menu.
+- Autocompletion heuristics were improved; the autocompletion (which remains opt-in) should no longer trigger in unexpected scenarios.
+- The output scroll overlay collapse icon is now visible regardless of the output size and scroll state.
+- The fonts used across components were standardized, and fonts specified by themes or overrides are respected in every component of the application.
+
+### Breaking changes
+
+Python 3.9 support has been dropped in this release.
 
 ## 7.6.0
 
