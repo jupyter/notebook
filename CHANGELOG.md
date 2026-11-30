@@ -121,6 +121,33 @@ Python 3.10 support has been dropped in this release. Jupyter Notebook 7.7 requi
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## 7.7.0b3
+
+([Full Changelog](https://github.com/jupyter/notebook/compare/@jupyter-notebook/application-extension@7.7.0-beta.2...99560f15e7678e1291b9dca3c6cb889c4ac27f34))
+
+### Enhancements made
+
+- Open the debugger panel when the debugger is enabled [#8076](https://github.com/jupyter/notebook/pull/8076) ([@VaibhavGaneriwala](https://github.com/VaibhavGaneriwala), [@jtpio](https://github.com/jtpio))
+
+### Maintenance and upkeep improvements
+
+- Update to JupyterLab v4.7.0b3 [#8137](https://github.com/jupyter/notebook/pull/8137) ([@jtpio](https://github.com/jtpio))
+
+### Documentation improvements
+
+- User facing changelog for 7.7 [#8138](https://github.com/jupyter/notebook/pull/8138) ([@jtpio](https://github.com/jtpio))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyter/notebook/graphs/contributors?from=2026-11-23&to=2026-11-30&type=c))
+
+@jtpio ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3Ajtpio+updated%3A2026-11-23..2026-11-30&type=Issues)) | @VaibhavGaneriwala ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3AVaibhavGaneriwala+updated%3A2026-11-23..2026-11-30&type=Issues))
+
+<!-- <END NEW CHANGELOG ENTRY> -->
+
 ## 7.7.0b2
 
 ([Full Changelog](https://github.com/jupyter/notebook/compare/@jupyter-notebook/application-extension@7.7.0-beta.1...2012f74de32dce9e1a8c0d42721a91de34ed9bab))
@@ -144,8 +171,6 @@ See [our definition of contributors](https://github-activity.readthedocs.io/en/l
 ([GitHub contributors page for this release](https://github.com/jupyter/notebook/graphs/contributors?from=2026-11-09&to=2026-11-23&type=c))
 
 @Darshan808 ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3ADarshan808+updated%3A2026-11-09..2026-11-23&type=Issues)) | @jtpio ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3Ajtpio+updated%3A2026-11-09..2026-11-23&type=Issues)) | @krassowski ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3Akrassowski+updated%3A2026-11-09..2026-11-23&type=Issues))
-
-<!-- <END NEW CHANGELOG ENTRY> -->
 
 ## 7.7.0b1
 
