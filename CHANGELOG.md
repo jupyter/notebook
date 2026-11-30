@@ -101,7 +101,7 @@ The Kernel Sources panel now shows the modules as a tree grouped by package, wit
 
 ### Keyboard shortcuts
 
-- Ctrl + Shift + Q now closes and shuts down the notebook, as `File` -> `Close and Shut Down Notebook…` does.
+- Ctrl + Shift + Q now closes and shuts down the notebook, as `File` -> `Close and Shut Down Notebook` does.
 - In R editors, Alt + - inserts `<-` and Ctrl + Shift + M inserts `%>%` (Option + - and Cmd + Shift + M on macOS).
 - When no shortcut uses Tab, for example after you disable the completer shortcuts, Tab now inserts a tab or indents the line instead of moving the focus out of the editor.
 
