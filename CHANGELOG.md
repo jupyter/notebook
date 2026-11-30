@@ -69,6 +69,7 @@ class="jp-screenshot">
 - Searching a notebook now highlights the current match inside rendered Markdown cells, without opening their editor.
 - The maximum height of outputs with scrolling enabled can now be changed with the "Scrolled output max height" setting of the Notebook, for example to `400px` or `50vh` (`24em` by default).
 - Saving with Ctrl + S (or Cmd + S on macOS) while editing metadata in the Notebook Tools now saves the metadata edits too, instead of losing them.
+- The notebook toolbar can now be hidden with `View` -> `Show Toolbar`. The choice is not saved, so the toolbar shows again after a reload.
 
 ### Markdown and math
 
@@ -100,6 +101,7 @@ The Kernel Sources panel now shows the modules as a tree grouped by package, wit
 
 ### Keyboard shortcuts
 
+- Ctrl + Shift + Q now closes and shuts down the notebook, as `File` -> `Close and Shut Down Notebook` does.
 - In R editors, Alt + - inserts `<-` and Ctrl + Shift + M inserts `%>%` (Option + - and Cmd + Shift + M on macOS).
 - When no shortcut uses Tab, for example after you disable the completer shortcuts, Tab now inserts a tab or indents the line instead of moving the focus out of the editor.
 
