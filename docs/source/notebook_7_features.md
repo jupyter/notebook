@@ -112,6 +112,18 @@ However a version compatible with Notebook 7 will be available before the final 
 
 The RISE extension is another popular JupyterLab extension that has been ported to work with Notebook 7. It allows you to turn your Jupyter Notebooks into a slideshow. See the [installation instructions](https://github.com/jupyterlab-contrib/rise#install).
 
+### Custom drives
+
+Some JupyterLab extensions add a file browser for files that are not on the Jupyter server, for example [jupyterlab-github](https://github.com/jupyterlab/jupyterlab-github) and [jupyterlab-filesystem-access](https://github.com/jupyterlab-contrib/jupyterlab-filesystem-access).
+
+Notebook 7 shows these file browsers as tabs on the file browser page, next to the `Files` and `Running` tabs. A file of a custom drive opens in a new browser tab, like the other files. The other pages do not show these file browsers.
+
+To keep these file browsers in the side panels as in JupyterLab, disable the plugin that moves them:
+
+```text
+jupyter labextension disable @jupyter-notebook/application-extension:drives
+```
+
 ## A document-centric user experience
 
 Despite all the new features and as stated in [JEP 79][jep 79], Notebook 7 keeps the document-centric user experience of the Classic Notebook:
