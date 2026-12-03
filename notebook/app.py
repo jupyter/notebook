@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import os
-import re
 import typing as t
 from pathlib import Path
 from urllib.parse import urlencode
@@ -232,19 +231,20 @@ class CustomCssHandler(NotebookBaseHandler):
     @web.authenticated
     def get(self) -> t.Any:
         """Get the custom css file."""
-
-        self.set_header("Content-Type", "text/css")
         page_config = self.get_page_config()
-        custom_css_file = f"{page_config['jupyterConfigDir']}/custom/custom.css"
+        candidates: list[Path] = []
+        if config_dir := page_config.get("jupyterConfigDir"):
+            candidates.append(Path(config_dir) / "custom" / "custom.css")
+        if static_dir := page_config.get("staticDir"):
+            candidates.append(Path(static_dir).parent / "custom" / "custom.css")
+        candidates.append(HERE / "custom" / "custom.css")
 
-        if not Path(custom_css_file).is_file():
-            static_path_root = re.match("^(.*?)static", page_config["staticDir"])
-            if static_path_root is not None:
-                custom_dir = static_path_root.groups()[0]
-                custom_css_file = f"{custom_dir}custom/custom.css"
+        for custom_css_file in candidates:
+            if custom_css_file.is_file():
+                self.set_header("Content-Type", "text/css")
+                return self.write(custom_css_file.read_text(encoding="utf-8"))
 
-        with Path(custom_css_file).open() as css_f:
-            return self.write(css_f.read())
+        raise web.HTTPError(404)
 
 
 class JupyterNotebookApp(NotebookConfigShimMixin, LabServerApp):  # type:ignore[misc]
