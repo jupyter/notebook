@@ -58,6 +58,16 @@ The "Maximum Number of Recently Used Commands" setting of the Command Palette se
 src="https://raw.githubusercontent.com/jupyter/notebook/main/docs/source/_static/changelog_assets/7.7-command-palette-recent.webp"
 class="jp-screenshot">
 
+### Custom drives
+
+Extensions that add a drive, such as [jupyterlab-github](https://github.com/jupyterlab/jupyterlab-github) and [jupyterlab-filesystem-access](https://github.com/jupyterlab-contrib/jupyterlab-filesystem-access), now show their file browser as a tab on the file browser page, next to the `Files` and `Running` tabs. Before, these file browsers were in the left sidebar, which is hidden by default. A file of a drive opens in a new browser tab, like the other files.
+
+The other pages, such as the notebook page, no longer show these file browsers in their sidebars. To keep them in the sidebars, disable the `@jupyter-notebook/application-extension:drives` plugin. See [Custom drives](https://jupyter-notebook.readthedocs.io/en/latest/notebook_7_features.html#custom-drives) for more information.
+
+<img alt="The file browser page with the Files, Running, Browse GitHub and Local File System tabs. The Local File System tab is selected and lists two folders and four files"
+src="https://raw.githubusercontent.com/jupyter/notebook/main/docs/source/_static/changelog_assets/7.7-custom-drives.webp"
+class="jp-screenshot">
+
 ### Notebook improvements
 
 - Notebooks can now be locked to their kernel, so that the kernel is not changed by mistake. Check "Lock kernel choice" in the `Kernel` -> `Change Kernel…` dialog, or set "Notebook kernel" to "Locked" in the Common Tools section of `View` -> `Right Sidebar` -> `Show Notebook Tools`. Kernel locking is experimental: the name and meaning of the `kernel_lock` metadata field may change, depending on the discussion in [jupyter/nbformat#433](https://github.com/jupyter/nbformat/issues/433).
