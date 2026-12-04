@@ -1,0 +1,13 @@
+{
+  "name": "test-drive",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A prebuilt extension that adds a custom drive, for the UI tests",
+  "jupyterlab": {
+    "extension": true,
+    "_build": {
+      "load": "static/remoteEntry.js",
+      "extension": "./extension"
+    }
+  }
+}

@@ -31,6 +31,8 @@ import { IDocumentManager, renameDialog } from '@jupyterlab/docmanager';
 
 import { DocumentRegistry, DocumentWidget } from '@jupyterlab/docregistry';
 
+import { IFileBrowserFactory } from '@jupyterlab/filebrowser';
+
 import { IMainMenu } from '@jupyterlab/mainmenu';
 
 import {
@@ -59,6 +61,8 @@ import {
   INotebookPathOpener,
   defaultNotebookPathOpener,
 } from '@jupyter-notebook/application';
+
+import { INotebookTree } from '@jupyter-notebook/tree';
 
 import { jupyterIcon } from '@jupyter-notebook/ui-components';
 
@@ -167,6 +171,55 @@ const dirty: JupyterFrontEndPlugin<void> = {
         return ((event as any).returnValue = message);
       }
     });
+  },
+};
+
+/**
+ * A plugin to show the file browsers of the custom drives on the tree page
+ * only, as tabs of the tree view.
+ */
+const drives: JupyterFrontEndPlugin<void> = {
+  id: '@jupyter-notebook/application-extension:drives',
+  description:
+    'A plugin to show the file browsers of the custom drives on the tree page only, as tabs of the tree view.',
+  requires: [INotebookShell, IFileBrowserFactory],
+  optional: [INotebookTree],
+  autoStart: true,
+  activate: (
+    app: JupyterFrontEnd,
+    notebookShell: INotebookShell,
+    factory: IFileBrowserFactory,
+    notebookTree: INotebookTree | null
+  ) => {
+    const { tracker } = factory;
+
+    /**
+     * Move a side panel widget out of its panel if it holds the file browser
+     * of a custom drive. Extensions add this file browser to a side panel,
+     * sometimes inside another widget.
+     */
+    const move = (widget: Widget) => {
+      const browser = tracker.find(
+        (browser) => !!browser.model.driveName && widget.contains(browser)
+      );
+      if (!browser) {
+        return;
+      }
+      if (!notebookTree) {
+        // The other pages show a document, not the files.
+        widget.parent = null;
+        return;
+      }
+      // Side panel widgets usually have a caption and no label.
+      widget.title.label ||= widget.title.caption || browser.model.driveName;
+      notebookTree.addWidget(widget);
+    };
+
+    const { leftHandler, rightHandler } = notebookShell;
+    for (const handler of [leftHandler, rightHandler]) {
+      handler.widgets.forEach(move);
+      handler.widgetAdded.connect((sender, widget) => move(widget));
+    }
   },
 };
 
@@ -1169,15 +1222,17 @@ const sidePanelVisibility: JupyterFrontEndPlugin<void> = {
         });
 
         // Update menu and palette when widgets are added or removed from side panels.
-        notebookShell.leftHandler.widgetAdded.connect((sidePanel, widget) => {
-          sidePanelPalette.addItem(widget, sidePanel.area);
-        });
+        const addItem = (sidePanel: SidePanelHandler, widget: Widget) => {
+          // A plugin can move the widget out of the panel during the signal.
+          if (sidePanel.has(widget.id)) {
+            sidePanelPalette.addItem(widget, sidePanel.area);
+          }
+        };
+        notebookShell.leftHandler.widgetAdded.connect(addItem);
         notebookShell.leftHandler.widgetRemoved.connect((sidePanel, widget) => {
           sidePanelPalette.removeItem(widget, sidePanel.area);
         });
-        notebookShell.rightHandler.widgetAdded.connect((sidePanel, widget) => {
-          sidePanelPalette.addItem(widget, sidePanel.area);
-        });
+        notebookShell.rightHandler.widgetAdded.connect(addItem);
         notebookShell.rightHandler.widgetRemoved.connect(
           (sidePanel, widget) => {
             sidePanelPalette.removeItem(widget, sidePanel.area);
@@ -1478,6 +1533,7 @@ namespace Private {
  */
 const plugins: JupyterFrontEndPlugin<any>[] = [
   dirty,
+  drives,
   info,
   logo,
   menus,
