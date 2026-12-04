@@ -6,7 +6,7 @@ import re
 from collections import namedtuple
 
 # Use "hatch version xx.yy.zz" to handle version changes
-__version__ = "7.7.0b4"
+__version__ = "7.7.0rc0"
 
 # PEP440 version parser
 _version_regex = re.compile(

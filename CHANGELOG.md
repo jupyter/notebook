@@ -131,6 +131,37 @@ Python 3.10 support has been dropped in this release. Jupyter Notebook 7.7 requi
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## 7.7.0rc0
+
+([Full Changelog](https://github.com/jupyter/notebook/compare/v7.7.0b3...cb54bcd004200efe36e508e0229f5aeb97f2e844))
+
+### Bugs fixed
+
+- Remove top margin for #jp-UserMenu class. [#8142](https://github.com/jupyter/notebook/pull/8142) ([@HaudinFlorence](https://github.com/HaudinFlorence), [@jtpio](https://github.com/jtpio))
+- Support custom drives [#7212](https://github.com/jupyter/notebook/pull/7212) ([@jtpio](https://github.com/jtpio))
+
+### Maintenance and upkeep improvements
+
+- Update to JupyterLab v4.7.0rc0 [#8148](https://github.com/jupyter/notebook/pull/8148) ([@jtpio](https://github.com/jtpio))
+- Bump cross-spawn, ws and brace-expansion [#8145](https://github.com/jupyter/notebook/pull/8145) ([@jtpio](https://github.com/jtpio))
+- Remove unused glob dependency [#8144](https://github.com/jupyter/notebook/pull/8144) ([@jtpio](https://github.com/jtpio))
+- Bump the actions group with 3 updates [#8140](https://github.com/jupyter/notebook/pull/8140) ([@jtpio](https://github.com/jtpio))
+
+### Other merged PRs
+
+- Bump the npm-security-updates group across 1 directory with 2 updates [#8146](https://github.com/jupyter/notebook/pull/8146) ([@jtpio](https://github.com/jtpio))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyter/notebook/graphs/contributors?from=2026-11-30&to=2026-12-04&type=c))
+
+@HaudinFlorence ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3AHaudinFlorence+updated%3A2026-11-30..2026-12-04&type=Issues)) | @jtpio ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3Ajtpio+updated%3A2026-11-30..2026-12-04&type=Issues))
+
+<!-- <END NEW CHANGELOG ENTRY> -->
+
 ## 7.7.0b4
 
 ([Full Changelog](https://github.com/jupyter/notebook/compare/@jupyter-notebook/application-extension@7.7.0-beta.3...cb54bcd004200efe36e508e0229f5aeb97f2e844))
@@ -159,8 +190,6 @@ See [our definition of contributors](https://github-activity.readthedocs.io/en/l
 ([GitHub contributors page for this release](https://github.com/jupyter/notebook/graphs/contributors?from=2026-11-30&to=2026-12-04&type=c))
 
 @HaudinFlorence ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3AHaudinFlorence+updated%3A2026-11-30..2026-12-04&type=Issues)) | @jtpio ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3Ajtpio+updated%3A2026-11-30..2026-12-04&type=Issues))
-
-<!-- <END NEW CHANGELOG ENTRY> -->
 
 ## 7.7.0b3
 
