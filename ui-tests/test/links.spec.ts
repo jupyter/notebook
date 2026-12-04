@@ -21,9 +21,14 @@ test.describe('Local Links', () => {
   test('Open the current directory', async ({ page, tmpPath }) => {
     await page.goto(`notebooks/${tmpPath}/${NOTEBOOK}`);
 
+    const currentDirectoryLink = page
+      .getByRole('link', { name: 'Current Directory', exact: true })
+      .last();
+    await expect(currentDirectoryLink).toHaveAttribute('href', /\/files\//);
+
     const [current] = await Promise.all([
       page.waitForEvent('popup'),
-      page.getByText('Current Directory').last().click(),
+      currentDirectoryLink.click(),
     ]);
 
     await current.waitForLoadState();
@@ -40,9 +45,14 @@ test.describe('Local Links', () => {
 
     await page.goto(`notebooks/${tmpPath}/${NOTEBOOK}`);
 
+    const folderLink = page
+      .getByRole('link', { name: 'Open Test Folder', exact: true })
+      .last();
+    await expect(folderLink).toHaveAttribute('href', /\/files\//);
+
     const [folder] = await Promise.all([
       page.waitForEvent('popup'),
-      page.getByText('Open Test Folder').last().click(),
+      folderLink.click(),
     ]);
 
     await folder.waitForLoadState();

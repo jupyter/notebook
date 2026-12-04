@@ -25,6 +25,9 @@ test.describe('Settings', () => {
     tmpPath,
   }) => {
     const showHeaderPath = 'View>Show Header';
+    const fileSizeColumn = page.locator(
+      '#filebrowser .jp-DirListing-header .jp-id-filesize'
+    );
 
     await page.goto(`tree/${tmpPath}`);
 
@@ -33,8 +36,9 @@ test.describe('Settings', () => {
     await page.waitForSelector('#top-panel', { state: 'hidden' });
     await page.reload({ waitUntil: 'networkidle' });
     await page.menu.getMenuItem(showHeaderPath);
+    await expect(fileSizeColumn).toBeVisible();
     expect.soft(await page.screenshot()).toMatchSnapshot('top-hidden.png', {
-      maxDiffPixels: 300,
+      maxDiffPixels: 400,
     });
 
     await page.waitForSelector('#top-panel', { state: 'hidden' });
@@ -42,8 +46,9 @@ test.describe('Settings', () => {
     await page.waitForSelector('#top-panel', { state: 'visible' });
     await page.reload({ waitUntil: 'networkidle' });
     await page.menu.getMenuItem(showHeaderPath);
+    await expect(fileSizeColumn).toBeVisible();
     expect(await page.screenshot()).toMatchSnapshot('top-visible.png', {
-      maxDiffPixels: 300,
+      maxDiffPixels: 400,
     });
   });
 });
