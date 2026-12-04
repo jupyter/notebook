@@ -114,6 +114,19 @@ describe('Shell for notebooks', () => {
       expect(widgets.length).toBeGreaterThan(0);
     });
   });
+
+  describe('#leftHandler', () => {
+    it('should not keep a removed widget as the current widget', () => {
+      const widget = new Widget();
+      widget.id = 'foo';
+      shell.add(widget, 'left');
+      shell.expandLeft('foo');
+      expect(shell.leftHandler.currentWidget).toBe(widget);
+
+      widget.parent = null;
+      expect(shell.leftHandler.currentWidget).toBeNull();
+    });
+  });
 });
 
 describe('Shell for tree view', () => {

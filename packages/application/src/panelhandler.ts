@@ -276,6 +276,9 @@ export class SidePanelHandler extends PanelHandler {
    * Handle the `widgetRemoved` signal from the panel.
    */
   private _onWidgetRemoved(sender: StackedPanel, widget: Widget): void {
+    if (widget === this._currentWidget) {
+      this._currentWidget = null;
+    }
     if (widget === this._lastCurrentWidget) {
       this._lastCurrentWidget = null;
     }
