@@ -32,7 +32,7 @@ class="jp-screenshot">
 
 ### View-only notebooks
 
-Notebooks opened from files that are not writable are now shown in view-only mode. They can be read, searched and copied, but not edited or run, and no kernel starts for them. To run the code, use `File` -> `Save Notebook As…` to save a copy.
+Notebooks opened from files that are not writable can now be shown in view-only mode: enable "Open read-only notebooks in view-only mode" in `Settings` -> `Settings Editor` -> `Notebook`. They can then be read, searched and copied, but not edited or run, and no kernel starts for them. To run the code, use `File` -> `Save Notebook As…` to save a copy.
 
 <img alt="A notebook in view-only mode whose toolbar shows only the save and copy buttons, a disabled cell type selector, No Kernel and the notebook is read-only indicator"
 src="https://raw.githubusercontent.com/jupyter/notebook/main/docs/source/_static/changelog_assets/7.7-view-only-notebook.webp"
