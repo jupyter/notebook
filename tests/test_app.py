@@ -120,6 +120,16 @@ async def test_edit_handler(notebooks, jp_fetch):
     assert "- Edit</title>" in html
 
 
+async def test_tab_title_suffix(notebookapp, jp_fetch):
+    app: JupyterNotebookApp = notebookapp
+    app.tab_title_suffix = " (my-env)"
+    try:
+        r = await jp_fetch("tree")
+        assert '"tabTitleSuffix": " (my-env)"' in r.body.decode()
+    finally:
+        app.tab_title_suffix = ""
+
+
 async def test_app(notebookapp):
     app: JupyterNotebookApp = notebookapp
     assert app.static_dir
