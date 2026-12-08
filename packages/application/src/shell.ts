@@ -632,14 +632,16 @@ export namespace Private {
     }
 
     private _focusMain(event: Event): void {
-      const input = this._shell.node.querySelector<HTMLElement>(
-        '#main-panel .jp-InputArea-editor'
-      );
+      event.preventDefault();
+      const main = this._shell.node.querySelector<HTMLElement>('#main-panel');
+      main?.focus();
+      const input = main?.querySelector<HTMLElement>('.jp-InputArea-editor');
       if (input) {
-        event.preventDefault();
         input.tabIndex = -1;
         input.focus();
+        return;
       }
+      this._shell.currentWidget?.activate();
     }
 
     /**

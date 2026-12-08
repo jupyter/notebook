@@ -122,6 +122,21 @@ test.describe('Terminal', () => {
     await terminal.close();
   });
 
+  test('Skip to Main should focus the terminal', async ({ page }) => {
+    const { terminal } = await openTerminalFromNewDropdown(page);
+    await expect(terminal.locator('.jp-Terminal .xterm-screen')).toBeVisible();
+    await expect(terminal.locator('.jp-Spinner')).toHaveCount(0);
+
+    await terminal.getByRole('link', { name: 'Skip to Main' }).focus();
+    await terminal.keyboard.press('Enter');
+
+    await expect(
+      terminal.locator('.jp-Terminal .xterm-helper-textarea')
+    ).toBeFocused();
+
+    await terminal.close();
+  });
+
   test('Open a terminal directly from its URL', async ({ page, tmpPath }) => {
     const { terminal, name } = await openTerminalFromNewDropdown(page);
 
