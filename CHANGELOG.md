@@ -131,6 +131,32 @@ Python 3.10 support has been dropped in this release. Jupyter Notebook 7.7 requi
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## 7.7.0rc1
+
+([Full Changelog](https://github.com/jupyter/notebook/compare/@jupyter-notebook/application-extension@7.7.0-rc.0...7fff9dafc8040c5cc8b16934efcaa86dd66e2486))
+
+### Bugs fixed
+
+- Enable the subshell-settings plugin [#8159](https://github.com/jupyter/notebook/pull/8159) ([@jtpio](https://github.com/jtpio))
+- Fix Skip to Main focus in the tree view [#8130](https://github.com/jupyter/notebook/pull/8130) ([@azizu06](https://github.com/azizu06), [@jtpio](https://github.com/jtpio))
+
+### Maintenance and upkeep improvements
+
+- Update to JupyterLab v4.7.0rc1 [#8160](https://github.com/jupyter/notebook/pull/8160) ([@jtpio](https://github.com/jtpio))
+- Update `maintainer-tools` and `jupyter_releaser` actions [#8155](https://github.com/jupyter/notebook/pull/8155) ([@jtpio](https://github.com/jtpio))
+- Bump the npm-security-updates group across 2 directories with 1 update [#8150](https://github.com/jupyter/notebook/pull/8150) ([@jtpio](https://github.com/jtpio))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyter/notebook/graphs/contributors?from=2026-12-04&to=2026-12-10&type=c))
+
+@azizu06 ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3Aazizu06+updated%3A2026-12-04..2026-12-10&type=Issues)) | @jtpio ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3Ajtpio+updated%3A2026-12-04..2026-12-10&type=Issues))
+
+<!-- <END NEW CHANGELOG ENTRY> -->
+
 ## 7.7.0rc0
 
 ([Full Changelog](https://github.com/jupyter/notebook/compare/v7.7.0b3...cb54bcd004200efe36e508e0229f5aeb97f2e844))
@@ -159,8 +185,6 @@ See [our definition of contributors](https://github-activity.readthedocs.io/en/l
 ([GitHub contributors page for this release](https://github.com/jupyter/notebook/graphs/contributors?from=2026-11-30&to=2026-12-04&type=c))
 
 @HaudinFlorence ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3AHaudinFlorence+updated%3A2026-11-30..2026-12-04&type=Issues)) | @jtpio ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3Ajtpio+updated%3A2026-11-30..2026-12-04&type=Issues))
-
-<!-- <END NEW CHANGELOG ENTRY> -->
 
 ## 7.7.0b4
 
