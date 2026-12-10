@@ -1371,7 +1371,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@jupyter-notebook/buildutils@workspace:buildutils"
   dependencies:
-    "@jupyterlab/buildutils": ~4.7.0-rc.0
+    "@jupyterlab/buildutils": ~4.7.0-rc.1
     "@types/fs-extra": ^9.0.10
     "@types/node": ^22.13.4
     "@types/semver": ^7.5.8
@@ -1519,7 +1519,7 @@ __metadata:
   dependencies:
     "@eslint/js": ^9.26.0
     "@jupyter/eslint-plugin": ^1.4.0
-    "@jupyterlab/buildutils": ~4.7.0-rc.0
+    "@jupyterlab/buildutils": ~4.7.0-rc.1
     eslint: ^9.26.0
     eslint-config-prettier: ^10.0.0
     eslint-plugin-jest: ^28.0.0
@@ -1814,9 +1814,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jupyterlab/buildutils@npm:~4.7.0-rc.0":
-  version: 4.7.0-rc.0
-  resolution: "@jupyterlab/buildutils@npm:4.7.0-rc.0"
+"@jupyterlab/buildutils@npm:~4.7.0-rc.1":
+  version: 4.7.0-rc.1
+  resolution: "@jupyterlab/buildutils@npm:4.7.0-rc.1"
   dependencies:
     "@yarnpkg/core": ~4.9.3
     "@yarnpkg/parsers": ^3.0.0
@@ -1842,7 +1842,7 @@ __metadata:
     update-dependency: lib/update-dependency.js
     update-dist-tag: lib/update-dist-tag.js
     update-staging-lock: lib/update-staging-lock.js
-  checksum: f82f9a3cd9c071bc20cb39c5179df6bbb95655ada2ff8b8d16d7bd8ec734ed8b37176572e3016b046c4861d29f4ceb9d523291563339cce427d98c732d65f59f
+  checksum: 77bb3f8f140d0250a9c50fbae34135a673e0dd3ad7bbcb6cbdc69d50b941aa479c323d1eb9f0ddc820bfa47962d28006269977704cdd456661ab3346bf5cbbef
   languageName: node
   linkType: hard
 
