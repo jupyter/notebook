@@ -749,6 +749,8 @@ const tabTitle: JupyterFrontEndPlugin<void> = {
   autoStart: true,
   requires: [INotebookShell],
   activate: (app: JupyterFrontEnd, shell: INotebookShell) => {
+    const suffix = PageConfig.getOption('tabTitleSuffix');
+    const initialTitle = document.title;
     const setTabTitle = () => {
       const current = shell.currentWidget;
       if (current instanceof ConsolePanel) {
@@ -757,7 +759,7 @@ const tabTitle: JupyterFrontEndPlugin<void> = {
             current.sessionContext.path || current.sessionContext.name;
           const basename = PathExt.basename(title);
           // Strip the ".ipynb" suffix from filenames for display in tab titles.
-          document.title = basename.replace(STRIP_IPYNB, '');
+          document.title = basename.replace(STRIP_IPYNB, '') + suffix;
         };
         current.sessionContext.sessionChanged.connect(update);
         update();
@@ -765,10 +767,12 @@ const tabTitle: JupyterFrontEndPlugin<void> = {
       } else if (current instanceof DocumentWidget) {
         const update = () => {
           const basename = PathExt.basename(current.context.path);
-          document.title = basename.replace(STRIP_IPYNB, '');
+          document.title = basename.replace(STRIP_IPYNB, '') + suffix;
         };
         current.context.pathChanged.connect(update);
         update();
+      } else if (suffix) {
+        document.title = initialTitle + suffix;
       }
     };
 
