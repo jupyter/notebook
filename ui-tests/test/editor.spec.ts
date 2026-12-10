@@ -44,6 +44,17 @@ test.describe('Editor', () => {
     await expect(page.locator('.jp-cell-toolbar')).toHaveCount(0);
   });
 
+  test('Skip to Main should focus the editor', async ({ page, tmpPath }) => {
+    await page.goto(`edit/${tmpPath}/${FILE}`);
+    await expect(page.locator('.cm-editor')).toBeVisible();
+    await expect(page.locator('.jp-Spinner')).toHaveCount(0);
+
+    await page.getByRole('link', { name: 'Skip to Main' }).focus();
+    await page.keyboard.press('Enter');
+
+    await expect(page.locator('.jp-FileEditor .cm-content')).toBeFocused();
+  });
+
   test('Renaming the file by clicking on the title', async ({
     page,
     tmpPath,
