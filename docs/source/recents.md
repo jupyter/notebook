@@ -1,16 +1,17 @@
 # Recent Documents
 
-The `Recents` tab on the main page lists the documents that were recently
-opened, with the time they were last opened, so they can quickly be opened
-again without navigating the file browser.
+The `Running` tab on the main page has a `Recently Opened` section that lists
+the documents that were recently opened, with the time they were last opened,
+so they can quickly be opened again without navigating the file browser.
 
 ```{image} ./_static/images/recents.png
 
 ```
 
-## The Recents tab
+## The Recently Opened section
 
-- Click on a document to open it in a new browser tab.
+- Click on the `Running` tab of the main page, then on a document in the
+  `Recently Opened` section to open it in a new browser tab.
 - Hover over a document and click `Forget` to remove it from the list, or use
   `Forget All` to clear the list.
 - The list is updated live: documents opened on other pages appear when
@@ -20,8 +21,8 @@ again without navigating the file browser.
 
 ## The File menu
 
-On the notebook and editor pages, the `File > Open Recent` submenu lists the
-same documents, along with a `Clear Recent Documents` entry.
+On all pages, including the main page, the `File > Open Recent` submenu lists
+the same documents, along with a `Clear Recent Documents` entry.
 
 ## Where the list is stored
 
@@ -47,8 +48,8 @@ settings overrides:
 ## Disabling the feature
 
 The recent documents are provided by separate plugins, which can be disabled
-like any other plugin. For example, to remove the `Recents` tab from the main
-page, open a terminal and run the following command:
+like any other plugin. For example, to remove the `Recently Opened` section
+from the `Running` tab, open a terminal and run the following command:
 
 ```shell
 jupyter labextension disable @jupyter-notebook/tree-extension:recents

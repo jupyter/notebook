@@ -15,28 +15,42 @@ const NOTEBOOK = 'simple.ipynb';
 
 test.use({ autoGoto: false });
 
+const SECTION = '#jp-running-sessions-tree #jp-running-recently-opened';
+
 /**
- * Open the "Recents" tab in the tree view and wait for its panel to be visible.
+ * Open the "Running" tab in the tree view and wait for its "Recently Opened"
+ * section to be visible.
  */
-async function openRecentsTab(page: IJupyterLabPageFixture): Promise<void> {
-  await page.locator('.jp-TreePanel >> text="Recents"').click();
-  await expect(page.locator('#main-panel #jp-recents-tree')).toBeVisible();
+async function openRecentlyOpenedSection(
+  page: IJupyterLabPageFixture
+): Promise<void> {
+  await page.locator('.jp-TreePanel >> text="Running"').click();
+  await expect(page.locator(`#main-panel ${SECTION}`)).toBeVisible();
 }
 
 test.describe('Recents', () => {
-  test('should show the Recents tab in the tree view', async ({
+  test('should show the Recently Opened section in the Running tab', async ({
     page,
     tmpPath,
   }) => {
     await page.goto(`tree/${tmpPath}`);
 
-    await expect(page.locator('.jp-TreePanel >> text="Recents"')).toBeVisible();
-
-    await openRecentsTab(page);
+    await openRecentlyOpenedSection(page);
 
     await expect(
       page.getByRole('heading', { name: /Recently Opened/ })
     ).toBeVisible();
+
+    // The section comes after the other sections of the Running tab, and the
+    // tree view has no separate tab for it.
+    await expect(
+      page.locator(
+        '#jp-running-sessions-tree .jp-AccordionPanel-title:last-of-type'
+      )
+    ).toHaveText(/Recently Opened/i);
+    await expect(
+      page.locator('.jp-TreePanel .lm-TabBar-tab', { hasText: 'Recents' })
+    ).toHaveCount(0);
   });
 
   test('should reflect a document opened on another page without reloading', async ({
@@ -52,7 +66,7 @@ test.describe('Recents', () => {
     // Open the tree page first; it stays open (and is never reloaded) for the
     // rest of the test.
     await page.goto(`tree/${tmpPath}`);
-    await expect(page.locator('.jp-TreePanel >> text="Recents"')).toBeVisible();
+    await expect(page.locator('.jp-TreePanel >> text="Running"')).toBeVisible();
 
     // Open the notebook in a separate page of the same browser context, and
     // wait for it to be fully loaded so the recent entry is persisted to the
@@ -62,18 +76,18 @@ test.describe('Recents', () => {
     await waitForNotebook(notebookPage);
     await notebookPage.close();
 
-    // Viewing the Recents tab on the still-open tree page reflects the newly
+    // Viewing the Recently Opened section on the still-open tree page reflects the newly
     // opened document, read live from the shared local storage, without
     // reloading the page.
-    await openRecentsTab(page);
+    await openRecentlyOpenedSection(page);
     await expect(
       page.locator(
-        `#jp-recents-tree .jp-RunningSessions-itemLabel >> text="${NOTEBOOK}"`
+        `${SECTION} .jp-RunningSessions-itemLabel >> text="${NOTEBOOK}"`
       )
     ).toBeVisible();
   });
 
-  test('should refresh the open Recents tab when the page is revealed', async ({
+  test('should refresh the open Recently Opened section when the page is revealed', async ({
     page,
     tmpPath,
     baseURL,
@@ -83,34 +97,35 @@ test.describe('Recents', () => {
       `${tmpPath}/${NOTEBOOK}`
     );
 
-    // Open the tree page on the Recents tab, with no recent documents yet, and
+    // Open the tree page on the Running tab, with no recent documents yet, and
     // keep it as the active tab for the rest of the test.
     await page.goto(`tree/${tmpPath}`);
-    await openRecentsTab(page);
+    await openRecentlyOpenedSection(page);
     await expect(
-      page.locator('#jp-recents-tree .jp-RunningSessions-item')
+      page.locator(`${SECTION} .jp-RunningSessions-item`)
     ).toHaveCount(0);
 
     // Open (and close) the notebook on a separate page so it is recorded in the
-    // shared local storage, without re-showing the tree page's Recents tab.
+    // shared local storage, without re-showing the tree page's Running tab.
     const notebookPage = await page.context().newPage();
     await notebookPage.goto(`${baseURL}/notebooks/${tmpPath}/${NOTEBOOK}`);
     await waitForNotebook(notebookPage);
     await notebookPage.close();
 
     // Returning to a backgrounded browser tab fires a `visibilitychange` event,
-    // which the recents manager uses to refresh a Recents tab that is already
-    // shown. Headless browsers keep every page "visible" and never fire it on
-    // their own, so dispatch the same event the browser fires when the tree tab
-    // is revealed again.
+    // which the recents manager uses to refresh a Recently Opened section that
+    // is already shown. Headless browsers keep every page "visible" and never
+    // fire it on their own, so dispatch the same event the browser fires when
+    // the tree tab is revealed again.
     await page.evaluate(() => {
       document.dispatchEvent(new Event('visibilitychange'));
     });
 
-    // The already-open Recents tab now reflects the document opened elsewhere.
+    // The already-open Recently Opened section now reflects the document
+    // opened elsewhere.
     await expect(
       page.locator(
-        `#jp-recents-tree .jp-RunningSessions-itemLabel >> text="${NOTEBOOK}"`
+        `${SECTION} .jp-RunningSessions-itemLabel >> text="${NOTEBOOK}"`
       )
     ).toBeVisible();
   });
@@ -128,45 +143,45 @@ test.describe('Recents', () => {
       await waitForNotebook(page);
     });
 
-    test('should list the notebook in the Recents tab', async ({
+    test('should list the notebook in the Recently Opened section', async ({
       page,
       tmpPath,
     }) => {
       await page.goto(`tree/${tmpPath}`);
-      await openRecentsTab(page);
+      await openRecentlyOpenedSection(page);
 
       // The notebook is listed...
       await expect(
         page.locator(
-          `#jp-recents-tree .jp-RunningSessions-itemLabel >> text="${NOTEBOOK}"`
+          `${SECTION} .jp-RunningSessions-itemLabel >> text="${NOTEBOOK}"`
         )
       ).toBeVisible();
 
       // ...and the parent directory is filtered out, so only the document is
       // shown.
       await expect(
-        page.locator('#jp-recents-tree .jp-RunningSessions-item')
+        page.locator(`${SECTION} .jp-RunningSessions-item`)
       ).toHaveCount(1);
 
       // The item shows when the document was last opened.
       await expect(
-        page.locator('#jp-recents-tree .jp-RunningSessions-itemDetail')
+        page.locator(`${SECTION} .jp-RunningSessions-itemDetail`)
       ).toHaveText(/now|ago/);
     });
 
-    test('should reopen the notebook from the Recents tab', async ({
+    test('should reopen the notebook from the Recently Opened section', async ({
       page,
       tmpPath,
     }) => {
       await page.goto(`tree/${tmpPath}`);
-      await openRecentsTab(page);
+      await openRecentlyOpenedSection(page);
 
       // Clicking the recent item opens the document in a new browser tab.
       const [notebook] = await Promise.all([
         page.waitForEvent('popup'),
         page
           .locator(
-            `#jp-recents-tree .jp-RunningSessions-itemLabel >> text="${NOTEBOOK}"`
+            `${SECTION} .jp-RunningSessions-itemLabel >> text="${NOTEBOOK}"`
           )
           .click(),
       ]);
@@ -230,20 +245,20 @@ test.describe('Recents', () => {
       await page.menu.clickMenuItem('File>Open Recent>Clear Recent Documents');
 
       await page.goto(`tree/${tmpPath}`);
-      await openRecentsTab(page);
+      await openRecentlyOpenedSection(page);
       await expect(
-        page.locator('#jp-recents-tree .jp-RunningSessions-item')
+        page.locator(`${SECTION} .jp-RunningSessions-item`)
       ).toHaveCount(0);
     });
 
-    test('should forget the notebook from the Recents tab', async ({
+    test('should forget the notebook from the Recently Opened section', async ({
       page,
       tmpPath,
     }) => {
       await page.goto(`tree/${tmpPath}`);
-      await openRecentsTab(page);
+      await openRecentlyOpenedSection(page);
 
-      const item = page.locator('#jp-recents-tree .jp-RunningSessions-item', {
+      const item = page.locator(`${SECTION} .jp-RunningSessions-item`, {
         hasText: NOTEBOOK,
       });
       await expect(item).toBeVisible();

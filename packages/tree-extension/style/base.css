@@ -71,7 +71,7 @@ body[data-format='mobile'] #fileAction-placeholder {
    The "Forget" button after the time is left with its space reserved (it is
    hidden with `visibility` upstream), so revealing it on hover or focus does
    not swap it with the time or reflow the row */
-#jp-recents-tree .jp-RunningSessions-itemDetail {
+#jp-running-recently-opened .jp-RunningSessions-itemDetail {
   flex: 0 0 auto;
   margin-inline-start: auto;
 }

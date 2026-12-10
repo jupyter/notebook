@@ -31,7 +31,6 @@ import { ISettingRegistry } from '@jupyterlab/settingregistry';
 import {
   IRunningSessionManagers,
   IRunningSessions,
-  RunningSessionManagers,
   RunningSessions,
 } from '@jupyterlab/running';
 
@@ -50,7 +49,6 @@ import {
   caretDownIcon,
   fileIcon,
   folderIcon,
-  historyIcon,
   LabIcon,
   runningIcon,
   terminalIcon,
@@ -471,34 +469,6 @@ function addRecentlyOpenedSessionManager(
   const runningChanged = new Signal<IRecentsManager, void>(recentsManager);
   recentsManager.changed.connect(() => runningChanged.emit(undefined));
 
-  managers.add({
-    name: trans.__('Recently Opened'),
-    supportsMultipleViews: false,
-    running: () => {
-      return recentsManager.recentlyOpened.map(
-        (recent) => new RecentItem(recent)
-      );
-    },
-    shutdownAll: () => {
-      for (const recent of recentsManager.recentlyOpened) {
-        recentsManager.removeRecent(recent, 'opened');
-      }
-    },
-    refreshRunning: () => {
-      // drop entries pointing to files that no longer exist, and re-render
-      for (const recent of recentsManager.recentlyOpened) {
-        void recentsManager.validate(recent);
-      }
-      runningChanged.emit(undefined);
-    },
-    runningChanged,
-    shutdownLabel: trans.__('Forget'),
-    shutdownAllLabel: trans.__('Forget All'),
-    shutdownAllConfirmationText: trans.__(
-      'Are you sure you want to clear the list of recently opened documents?'
-    ),
-  });
-
   class RecentItem implements IRunningSessions.IRunningItem {
     constructor(recent: RecentDocument) {
       this._recent = recent;
@@ -545,30 +515,58 @@ function addRecentlyOpenedSessionManager(
 
     private _recent: RecentDocument;
   }
+
+  managers.add({
+    id: 'jp-running-recently-opened',
+    name: trans.__('Recently Opened'),
+    supportsMultipleViews: false,
+    running: () => {
+      return recentsManager.recentlyOpened.map(
+        (recent) => new RecentItem(recent)
+      );
+    },
+    shutdownAll: () => {
+      for (const recent of recentsManager.recentlyOpened) {
+        recentsManager.removeRecent(recent, 'opened');
+      }
+    },
+    refreshRunning: () => {
+      // drop entries pointing to files that no longer exist, and re-render
+      for (const recent of recentsManager.recentlyOpened) {
+        void recentsManager.validate(recent);
+      }
+      runningChanged.emit(undefined);
+    },
+    runningChanged,
+    shutdownLabel: trans.__('Forget'),
+    shutdownAllLabel: trans.__('Forget All'),
+    shutdownAllConfirmationText: trans.__(
+      'Are you sure you want to clear the list of recently opened documents?'
+    ),
+  });
 }
 
 /**
- * A plugin to add a tab listing recently opened documents to the tree view.
+ * A plugin to add a "Recently Opened" section to the Running tab of the tree
+ * view, like the "Recently Closed" section of the JupyterLab running panel.
  */
 const recents: JupyterFrontEndPlugin<void> = {
   id: '@jupyter-notebook/tree-extension:recents',
   description:
-    'A plugin to add a tab listing recently opened documents to the tree view.',
-  requires: [INotebookTree, ITranslator],
-  optional: [IRecentsManager],
+    'A plugin to add a "Recently Opened" section to the Running tab of the tree view.',
+  requires: [ITranslator],
+  optional: [IRunningSessionManagers, IRecentsManager],
   autoStart: true,
   activate: (
     app: JupyterFrontEnd,
-    notebookTree: INotebookTree,
     translator: ITranslator,
+    managers: IRunningSessionManagers | null,
     recentsManager: IRecentsManager | null
   ): void => {
-    // The recents manager is optional: without it there is nothing to show.
-    if (!recentsManager) {
+    if (!managers || !recentsManager) {
       return;
     }
     const { commands, docRegistry } = app;
-    const trans = translator.load('notebook');
 
     // Drop entries pointing to files that no longer exist. This is done on
     // the tree page only, so the other pages (notebooks, edit, ...) do not
@@ -580,29 +578,17 @@ const recents: JupyterFrontEndPlugin<void> = {
       void recentsManager.validate(recent);
     }
 
-    // Use a dedicated running session managers instance so the recents list
-    // does not get mixed into the "Running" tab.
-    const managers = new RunningSessionManagers();
-    addRecentlyOpenedSessionManager(
-      managers,
-      recentsManager,
-      commands,
-      docRegistry,
-      translator
-    );
-
-    const recentsPanel = new RunningSessions(managers, translator);
-    recentsPanel.id = 'jp-recents-tree';
-    recentsPanel.title.label = trans.__('Recents');
-    recentsPanel.title.icon = historyIcon;
-    recentsPanel.node.setAttribute('role', 'region');
-    recentsPanel.node.setAttribute(
-      'aria-label',
-      trans.__('Recently Opened Documents Section')
-    );
-
-    notebookTree.addWidget(recentsPanel);
-    notebookTree.tabBar.addTab(recentsPanel.title);
+    // Wait for the other plugins to add their sections (terminals, language
+    // servers), so the history section is always the last one.
+    void app.restored.then(() => {
+      addRecentlyOpenedSessionManager(
+        managers,
+        recentsManager,
+        commands,
+        docRegistry,
+        translator
+      );
+    });
   },
 };
 
