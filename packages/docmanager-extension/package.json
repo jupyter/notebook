@@ -44,6 +44,9 @@
     "@jupyterlab/coreutils": "~6.7.0-rc.1",
     "@jupyterlab/docmanager": "~4.7.0-rc.1",
     "@jupyterlab/docregistry": "~4.7.0-rc.1",
+    "@jupyterlab/services": "~7.7.0-rc.1",
+    "@jupyterlab/settingregistry": "~4.7.0-rc.1",
+    "@jupyterlab/translation": "~4.7.0-rc.1",
     "@lumino/signaling": "^2.1.5"
   },
   "devDependencies": {
