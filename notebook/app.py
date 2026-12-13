@@ -213,7 +213,11 @@ class NotebookHandler(NotebookBaseHandler):
 
     @web.authenticated
     async def get(self, path: str = "") -> t.Any:
-        """Get the notebook page. Redirect if it's a directory."""
+        """Get the notebook page.
+
+        Redirect to the tree page if it's a directory, and to the edit
+        page if it's an existing file that is not a notebook.
+        """
         path = path.strip("/")
         cm = self.contents_manager
 
@@ -222,6 +226,15 @@ class NotebookHandler(NotebookBaseHandler):
             self.log.debug("Redirecting %s to %s since path is a directory", self.request.path, url)
             self.redirect(url)
             return None
+        if await ensure_async(cm.file_exists(path)):
+            model = await ensure_async(cm.get(path, content=False))
+            if model["type"] != "notebook":
+                url = ujoin(self.base_url, "edit", url_escape(path))
+                self.log.debug(
+                    "Redirecting %s to %s since path is not a notebook", self.request.path, url
+                )
+                self.redirect(url)
+                return None
         tpl = self.render_template("notebooks.html", page_config=self.get_page_config())
         return self.write(tpl)
 
@@ -257,7 +270,7 @@ class JupyterNotebookApp(NotebookConfigShimMixin, LabServerApp):  # type:ignore[
     app_version = Unicode(version, help="The version of the application.")
     extension_url = "/"
     default_url = Unicode("/tree", config=True, help="The default URL to redirect to from `/`")
-    file_url_prefix = "/tree"
+    file_url_prefix = "/notebooks"
     load_other_extensions = True
     app_dir = app_dir
     subcommands: dict[str, t.Any] = {}
