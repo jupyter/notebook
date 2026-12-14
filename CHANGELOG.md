@@ -131,6 +131,25 @@ Python 3.10 support has been dropped in this release. Jupyter Notebook 7.7 requi
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## 7.7.0rc2
+
+([Full Changelog](https://github.com/jupyter/notebook/compare/@jupyter-notebook/application-extension@7.7.0-rc.1...32564a0719f8434ce1a384e07e2940d7855bc7a4))
+
+### Maintenance and upkeep improvements
+
+- Update to JupyterLab v4.7.0rc2 [#8163](https://github.com/jupyter/notebook/pull/8163) ([@jtpio](https://github.com/jtpio))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyter/notebook/graphs/contributors?from=2026-12-10&to=2026-12-14&type=c))
+
+@jtpio ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3Ajtpio+updated%3A2026-12-10..2026-12-14&type=Issues))
+
+<!-- <END NEW CHANGELOG ENTRY> -->
+
 ## 7.7.0rc1
 
 ([Full Changelog](https://github.com/jupyter/notebook/compare/@jupyter-notebook/application-extension@7.7.0-rc.0...7fff9dafc8040c5cc8b16934efcaa86dd66e2486))
@@ -154,8 +173,6 @@ See [our definition of contributors](https://github-activity.readthedocs.io/en/l
 ([GitHub contributors page for this release](https://github.com/jupyter/notebook/graphs/contributors?from=2026-12-04&to=2026-12-10&type=c))
 
 @azizu06 ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3Aazizu06+updated%3A2026-12-04..2026-12-10&type=Issues)) | @jtpio ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3Ajtpio+updated%3A2026-12-04..2026-12-10&type=Issues))
-
-<!-- <END NEW CHANGELOG ENTRY> -->
 
 ## 7.7.0rc0
 
