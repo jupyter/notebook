@@ -31,6 +31,34 @@ test.describe('Top bar', () => {
     await expect(logo).toHaveAttribute('title', 'Python 3 (ipykernel)');
   });
 
+  test('The notebook title can be used to rename the notebook with the keyboard', async ({
+    page,
+    tmpPath,
+  }) => {
+    const notebook = 'empty.ipynb';
+    await page.contents.uploadFile(
+      path.resolve(__dirname, `./notebooks/${notebook}`),
+      `${tmpPath}/${notebook}`
+    );
+    await page.goto(`notebooks/${tmpPath}/${notebook}`);
+    await waitForKernelReady(page);
+
+    const title = page.getByRole('heading', { name: 'empty', exact: true });
+    await expect(title).toBeVisible();
+    await page.locator('#jp-NotebookLogo').focus();
+    await page.keyboard.press('Tab');
+    await expect(title.locator(':focus')).toHaveText('empty');
+    await page.keyboard.press('Enter');
+
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toContainText('Rename File');
+    await dialog.getByRole('textbox').fill('renamed.ipynb');
+    await page.keyboard.press('Enter');
+
+    await expect(page.getByRole('heading', { name: 'renamed' })).toBeVisible();
+    await expect(page).toHaveURL(/renamed\.ipynb$/);
+  });
+
   test('Checkpoint indicator should be updated after saving the notebook', async ({
     page,
     tmpPath,
