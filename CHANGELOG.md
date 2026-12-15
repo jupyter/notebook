@@ -131,6 +131,158 @@ Python 3.10 support has been dropped in this release. Jupyter Notebook 7.7 requi
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## 7.7.0
+
+([Full Changelog](https://github.com/jupyter/notebook/compare/@jupyter-notebook/application-extension@7.6.0...9e026ee427e59db25939e9e2103c98ce3ae75663))
+
+### New features added
+
+- Open the help in the down area (pager) [#7713](https://github.com/jupyter/notebook/pull/7713) ([@jtpio](https://github.com/jtpio), [@Copilot](https://github.com/Copilot), [@andrii-i](https://github.com/andrii-i), [@brichet](https://github.com/brichet))
+
+### Enhancements made
+
+- Support the `open-with` parameter [#8122](https://github.com/jupyter/notebook/pull/8122) ([@jtpio](https://github.com/jtpio))
+- Open the debugger panel when the debugger is enabled [#8076](https://github.com/jupyter/notebook/pull/8076) ([@VaibhavGaneriwala](https://github.com/VaibhavGaneriwala), [@jtpio](https://github.com/jtpio))
+- Defer loading disabled federated extensions during startup [#8056](https://github.com/jupyter/notebook/pull/8056) ([@jtpio](https://github.com/jtpio), [@krassowski](https://github.com/krassowski))
+- Open terminals in the current directory [#8041](https://github.com/jupyter/notebook/pull/8041) ([@jtpio](https://github.com/jtpio), [@brichet](https://github.com/brichet))
+- Enable opening notebooks without a kernel [#8039](https://github.com/jupyter/notebook/pull/8039) ([@jtpio](https://github.com/jtpio), [@Daniele-Cangi](https://github.com/Daniele-Cangi))
+- Show a dialog for the `Help > About Jupyter` menu entry [#8020](https://github.com/jupyter/notebook/pull/8020) ([@jtpio](https://github.com/jtpio), [@Yann-P](https://github.com/Yann-P))
+- Update to JupyterLab v4.7.0a0 [#7977](https://github.com/jupyter/notebook/pull/7977) ([@jtpio](https://github.com/jtpio))
+
+### Bugs fixed
+
+- Enable the subshell-settings plugin [#8159](https://github.com/jupyter/notebook/pull/8159) ([@jtpio](https://github.com/jtpio))
+- Remove top margin for #jp-UserMenu class. [#8142](https://github.com/jupyter/notebook/pull/8142) ([@HaudinFlorence](https://github.com/HaudinFlorence), [@jtpio](https://github.com/jtpio))
+- Fix Skip to Main focus in the tree view [#8130](https://github.com/jupyter/notebook/pull/8130) ([@azizu06](https://github.com/azizu06), [@jtpio](https://github.com/jtpio))
+- Add missing stylesheet for ? icon [#8128](https://github.com/jupyter/notebook/pull/8128) ([@krassowski](https://github.com/krassowski), [@jtpio](https://github.com/jtpio))
+- Optimize the Jupyter logo SVG and remove the unused `cleansvg` script [#8126](https://github.com/jupyter/notebook/pull/8126) ([@Darshan808](https://github.com/Darshan808), [@jtpio](https://github.com/jtpio))
+- Anchor the console and terminal route patterns [#8091](https://github.com/jupyter/notebook/pull/8091) ([@jtpio](https://github.com/jtpio))
+- Scope bundled plugins [#8073](https://github.com/jupyter/notebook/pull/8073) ([@jtpio](https://github.com/jtpio))
+- Fix handling of the CLI flags [#8060](https://github.com/jupyter/notebook/pull/8060) ([@jtpio](https://github.com/jtpio), [@brichet](https://github.com/brichet))
+- Only show the Editor Syntax Highlighting menu in the file editor [#8038](https://github.com/jupyter/notebook/pull/8038) ([@jtpio](https://github.com/jtpio), [@brichet](https://github.com/brichet))
+- Fix expanding the Advanced Tools section in localized UIs [#8037](https://github.com/jupyter/notebook/pull/8037) ([@jtpio](https://github.com/jtpio))
+- Make the kernel status text translatable [#8013](https://github.com/jupyter/notebook/pull/8013) ([@jtpio](https://github.com/jtpio))
+- Fix the shell layout settings schema [#8007](https://github.com/jupyter/notebook/pull/8007) ([@jtpio](https://github.com/jtpio))
+- fix(application): anchor opener route regex for tree paths [#7903](https://github.com/jupyter/notebook/pull/7903) ([@The-Peacemaker](https://github.com/The-Peacemaker), [@goelakash](https://github.com/goelakash), [@jtpio](https://github.com/jtpio))
+- Support custom drives [#7212](https://github.com/jupyter/notebook/pull/7212) ([@jtpio](https://github.com/jtpio))
+
+### Maintenance and upkeep improvements
+
+- Update to JupyterLab v4.7.0 [#8164](https://github.com/jupyter/notebook/pull/8164) ([@jtpio](https://github.com/jtpio))
+- Update to JupyterLab v4.7.0rc2 [#8163](https://github.com/jupyter/notebook/pull/8163) ([@jtpio](https://github.com/jtpio))
+- Update to JupyterLab v4.7.0rc1 [#8160](https://github.com/jupyter/notebook/pull/8160) ([@jtpio](https://github.com/jtpio))
+- Update `maintainer-tools` and `jupyter_releaser` actions [#8155](https://github.com/jupyter/notebook/pull/8155) ([@jtpio](https://github.com/jtpio))
+- Bump the npm-security-updates group across 2 directories with 1 update [#8150](https://github.com/jupyter/notebook/pull/8150) ([@jtpio](https://github.com/jtpio))
+- Update to JupyterLab v4.7.0rc0 [#8148](https://github.com/jupyter/notebook/pull/8148) ([@jtpio](https://github.com/jtpio))
+- Bump cross-spawn, ws and brace-expansion [#8145](https://github.com/jupyter/notebook/pull/8145) ([@jtpio](https://github.com/jtpio))
+- Remove unused glob dependency [#8144](https://github.com/jupyter/notebook/pull/8144) ([@jtpio](https://github.com/jtpio))
+- Bump the actions group with 3 updates [#8140](https://github.com/jupyter/notebook/pull/8140) ([@jtpio](https://github.com/jtpio))
+- Update to JupyterLab v4.7.0b3 [#8137](https://github.com/jupyter/notebook/pull/8137) ([@jtpio](https://github.com/jtpio))
+- Update to JupyterLab v4.7.0b2 [#8129](https://github.com/jupyter/notebook/pull/8129) ([@jtpio](https://github.com/jtpio))
+- Bump the actions group with 6 updates [#8125](https://github.com/jupyter/notebook/pull/8125) ([@jtpio](https://github.com/jtpio))
+- Bump the actions group with 13 updates [#8124](https://github.com/jupyter/notebook/pull/8124) ([@jtpio](https://github.com/jtpio))
+- Update to JupyterLab v4.7.0b1 [#8120](https://github.com/jupyter/notebook/pull/8120) ([@jtpio](https://github.com/jtpio))
+- Pin the Python version in the Binder environment [#8110](https://github.com/jupyter/notebook/pull/8110) ([@jtpio](https://github.com/jtpio))
+- Update to JupyterLab v4.7.0b0 [#8108](https://github.com/jupyter/notebook/pull/8108) ([@jtpio](https://github.com/jtpio))
+- Pin `yarn-berry-deduplicate` to fix the deduplicate script [#8106](https://github.com/jupyter/notebook/pull/8106) ([@jtpio](https://github.com/jtpio))
+- Group dependabot npm security updates [#8103](https://github.com/jupyter/notebook/pull/8103) ([@jtpio](https://github.com/jtpio))
+- Bump the actions group with 2 updates [#8092](https://github.com/jupyter/notebook/pull/8092) ([@jtpio](https://github.com/jtpio))
+- Enable `jupyter/prefer-lazy-imports` lint rule [#8090](https://github.com/jupyter/notebook/pull/8090) ([@Darshan808](https://github.com/Darshan808), [@jtpio](https://github.com/jtpio), [@krassowski](https://github.com/krassowski))
+- Bump `@jupyter/eslint-plugin` to `v1.4.0` and fix lint failures [#8087](https://github.com/jupyter/notebook/pull/8087) ([@Darshan808](https://github.com/Darshan808), [@jtpio](https://github.com/jtpio))
+- Drop Python 3.10, add Python 3.15 [#8084](https://github.com/jupyter/notebook/pull/8084) ([@jtpio](https://github.com/jtpio))
+- Remove maxDiffPixels workaround for file browser column widths [#8077](https://github.com/jupyter/notebook/pull/8077) ([@VaibhavGaneriwala](https://github.com/VaibhavGaneriwala), [@claude](https://github.com/claude), [@jtpio](https://github.com/jtpio))
+- Remove pixi in favor of the standard Python and JavaScript tooling [#8071](https://github.com/jupyter/notebook/pull/8071) ([@jtpio](https://github.com/jtpio))
+- Update to JupyterLab v4.7.0a2 [#8070](https://github.com/jupyter/notebook/pull/8070) ([@jtpio](https://github.com/jtpio))
+- CI fixes [#8068](https://github.com/jupyter/notebook/pull/8068) ([@jtpio](https://github.com/jtpio))
+- Upgrade maintainer-tools [#8052](https://github.com/jupyter/notebook/pull/8052) ([@Yann-P](https://github.com/Yann-P), [@Carreau](https://github.com/Carreau))
+- Add more UI tests [#8042](https://github.com/jupyter/notebook/pull/8042) ([@jtpio](https://github.com/jtpio))
+- Stabilize some UI tests [#8036](https://github.com/jupyter/notebook/pull/8036) ([@jtpio](https://github.com/jtpio))
+- Bump `@jupyter/eslint-plugin` to `^1.1.0` [#8034](https://github.com/jupyter/notebook/pull/8034) ([@Darshan808](https://github.com/Darshan808), [@jtpio](https://github.com/jtpio))
+- Add nvd.nist.gov to the check_links ignore list [#8032](https://github.com/jupyter/notebook/pull/8032) ([@jtpio](https://github.com/jtpio))
+- Make more strings translatable [#8029](https://github.com/jupyter/notebook/pull/8029) ([@jtpio](https://github.com/jtpio))
+- Avoid mutating shared server flags [#8028](https://github.com/jupyter/notebook/pull/8028) ([@jtpio](https://github.com/jtpio), [@brichet](https://github.com/brichet))
+- Fix workspace dependencies, improve integrity script [#8010](https://github.com/jupyter/notebook/pull/8010) ([@jtpio](https://github.com/jtpio))
+- Update pre-commit hooks [#8009](https://github.com/jupyter/notebook/pull/8009) ([@jtpio](https://github.com/jtpio))
+- Fix flaky toggle cell outputs UI test [#8008](https://github.com/jupyter/notebook/pull/8008) ([@jtpio](https://github.com/jtpio))
+- Switch local pre-commit hooks to language: system [#8002](https://github.com/jupyter/notebook/pull/8002) ([@jtpio](https://github.com/jtpio))
+- Import `SettingConnector` from `@jupyterlab/settingregistry` [#8001](https://github.com/jupyter/notebook/pull/8001) ([@jtpio](https://github.com/jtpio), [@brichet](https://github.com/brichet), [@krassowski](https://github.com/krassowski))
+- Update to JupyterLab v4.7.0a1 [#7991](https://github.com/jupyter/notebook/pull/7991) ([@jtpio](https://github.com/jtpio))
+- Update Jupyter Releaser GitHub Actions [#7985](https://github.com/jupyter/notebook/pull/7985) ([@jtpio](https://github.com/jtpio), [@krassowski](https://github.com/krassowski))
+- Remove stale plugin references from the plugin lists [#7978](https://github.com/jupyter/notebook/pull/7978) ([@jtpio](https://github.com/jtpio))
+- Fix headings for release notes missing stable anchor point [#7975](https://github.com/jupyter/notebook/pull/7975) ([@krassowski](https://github.com/krassowski), [@jasongrout](https://github.com/jasongrout))
+- Bump the actions group with 2 updates [#7971](https://github.com/jupyter/notebook/pull/7971) ([@jtpio](https://github.com/jtpio))
+- Add py.typed marker file [#7929](https://github.com/jupyter/notebook/pull/7929) ([@goelakash](https://github.com/goelakash), [@jtpio](https://github.com/jtpio))
+- Add UI test for notebooks-to-tree redirect on directories [#7928](https://github.com/jupyter/notebook/pull/7928) ([@goelakash](https://github.com/goelakash), [@jtpio](https://github.com/jtpio))
+
+### Documentation improvements
+
+- User facing changelog for 7.7 [#8138](https://github.com/jupyter/notebook/pull/8138) ([@jtpio](https://github.com/jtpio))
+- Update 'notebook v7 proposal' link in doc [#8004](https://github.com/jupyter/notebook/pull/8004) ([@brichet](https://github.com/brichet), [@jtpio](https://github.com/jtpio))
+
+### Other merged PRs
+
+- Bump the npm-security-updates group across 1 directory with 2 updates [#8146](https://github.com/jupyter/notebook/pull/8146) ([@jtpio](https://github.com/jtpio))
+- Bump the npm-security-updates group across 1 directory with 2 updates [#8111](https://github.com/jupyter/notebook/pull/8111) ([@jtpio](https://github.com/jtpio))
+- Bump the npm-security-updates group across 2 directories with 12 updates [#8104](https://github.com/jupyter/notebook/pull/8104) ([@jtpio](https://github.com/jtpio))
+- Bump fast-uri from 3.1.7 to 3.1.9 in /ui-tests [#8100](https://github.com/jupyter/notebook/pull/8100) ([@jtpio](https://github.com/jtpio))
+- Bump dompurify from 3.4.16 to 3.4.17 in /ui-tests [#8099](https://github.com/jupyter/notebook/pull/8099) ([@jtpio](https://github.com/jtpio))
+- Bump the actions group with 5 updates [#8086](https://github.com/jupyter/notebook/pull/8086) ([@jtpio](https://github.com/jtpio))
+- Bump dompurify from 3.4.13 to 3.4.16 in /ui-tests [#8085](https://github.com/jupyter/notebook/pull/8085) ([@jtpio](https://github.com/jtpio))
+- Bump fast-uri from 3.1.7 to 3.1.8 [#8082](https://github.com/jupyter/notebook/pull/8082) ([@jtpio](https://github.com/jtpio))
+- Bump brace-expansion from 1.1.18 to 1.1.21 in /ui-tests [#8081](https://github.com/jupyter/notebook/pull/8081) ([@jtpio](https://github.com/jtpio))
+- Bump dompurify from 3.4.13 to 3.4.16 [#8080](https://github.com/jupyter/notebook/pull/8080) ([@jtpio](https://github.com/jtpio))
+- Bump the actions group with 2 updates [#8074](https://github.com/jupyter/notebook/pull/8074) ([@jtpio](https://github.com/jtpio))
+- Bump the actions group with 2 updates [#8064](https://github.com/jupyter/notebook/pull/8064) ([@jtpio](https://github.com/jtpio))
+- Bump browserslist from 4.28.2 to 4.28.9 [#8054](https://github.com/jupyter/notebook/pull/8054) ([@jtpio](https://github.com/jtpio))
+- Bump @humanfs/node from 0.16.7 to 0.16.8 [#8053](https://github.com/jupyter/notebook/pull/8053) ([@jtpio](https://github.com/jtpio))
+- Bump fast-uri from 3.1.5 to 3.1.7 in /ui-tests [#8051](https://github.com/jupyter/notebook/pull/8051) ([@Carreau](https://github.com/Carreau), [@jtpio](https://github.com/jtpio))
+- Bump fast-uri from 3.1.2 to 3.1.7 [#8050](https://github.com/jupyter/notebook/pull/8050) ([@Carreau](https://github.com/Carreau))
+- Bump the actions group across 1 directory with 5 updates [#8048](https://github.com/jupyter/notebook/pull/8048) ([@jtpio](https://github.com/jtpio))
+- Bump nanoid from 3.3.17 to 3.3.18 [#8035](https://github.com/jupyter/notebook/pull/8035) ([@jtpio](https://github.com/jtpio))
+- Bump nanoid from 3.3.16 to 3.3.18 in /ui-tests [#8027](https://github.com/jupyter/notebook/pull/8027) ([@jtpio](https://github.com/jtpio))
+- Bump dompurify from 3.4.12 to 3.4.13 [#8024](https://github.com/jupyter/notebook/pull/8024) ([@jtpio](https://github.com/jtpio))
+- Bump dompurify from 3.4.10 to 3.4.13 in /ui-tests [#8023](https://github.com/jupyter/notebook/pull/8023) ([@jtpio](https://github.com/jtpio))
+- Bump postcss from 8.5.10 to 8.5.25 [#8018](https://github.com/jupyter/notebook/pull/8018) ([@jtpio](https://github.com/jtpio))
+- Bump fast-uri from 3.1.2 to 3.1.5 in /ui-tests [#8017](https://github.com/jupyter/notebook/pull/8017) ([@jtpio](https://github.com/jtpio))
+- Bump brace-expansion from 1.1.16 to 1.1.18 [#8012](https://github.com/jupyter/notebook/pull/8012) ([@jtpio](https://github.com/jtpio))
+- Bump brace-expansion from 1.1.16 to 1.1.18 in /ui-tests [#8011](https://github.com/jupyter/notebook/pull/8011) ([@jtpio](https://github.com/jtpio))
+- Bump postcss from 8.5.12 to 8.5.23 in /ui-tests [#7999](https://github.com/jupyter/notebook/pull/7999) ([@jtpio](https://github.com/jtpio))
+- Bump the actions group with 14 updates [#7998](https://github.com/jupyter/notebook/pull/7998) ([@jtpio](https://github.com/jtpio))
+- Bump dompurify from 3.4.11 to 3.4.12 [#7995](https://github.com/jupyter/notebook/pull/7995) ([@jtpio](https://github.com/jtpio))
+- Bump body-parser from 1.20.3 to 1.20.6 [#7994](https://github.com/jupyter/notebook/pull/7994) ([@jtpio](https://github.com/jtpio))
+- Bump brace-expansion from 1.1.14 to 1.1.16 [#7993](https://github.com/jupyter/notebook/pull/7993) ([@jtpio](https://github.com/jtpio))
+- Bump brace-expansion from 1.1.13 to 1.1.16 in /ui-tests [#7990](https://github.com/jupyter/notebook/pull/7990) ([@jtpio](https://github.com/jtpio))
+- Bump the actions group with 12 updates [#7987](https://github.com/jupyter/notebook/pull/7987) ([@jtpio](https://github.com/jtpio))
+- Bump dompurify from 3.4.10 to 3.4.11 [#7968](https://github.com/jupyter/notebook/pull/7968) ([@jtpio](https://github.com/jtpio))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyter/notebook/graphs/contributors?from=2026-06-18&to=2026-12-14&type=c))
+
+@andrii-i ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3Aandrii-i+updated%3A2026-06-18..2026-12-14&type=Issues)) | @azizu06 ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3Aazizu06+updated%3A2026-06-18..2026-12-14&type=Issues)) | @brichet ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3Abrichet+updated%3A2026-06-18..2026-12-14&type=Issues)) | @Carreau ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3ACarreau+updated%3A2026-06-18..2026-12-14&type=Issues)) | @claude ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3Aclaude+updated%3A2026-06-18..2026-12-14&type=Issues)) | @Copilot ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3ACopilot+updated%3A2026-06-18..2026-12-14&type=Issues)) | @Daniele-Cangi ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3ADaniele-Cangi+updated%3A2026-06-18..2026-12-14&type=Issues)) | @Darshan808 ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3ADarshan808+updated%3A2026-06-18..2026-12-14&type=Issues)) | @defjaf ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3Adefjaf+updated%3A2026-06-18..2026-12-14&type=Issues)) | @DTiming24 ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3ADTiming24+updated%3A2026-06-18..2026-12-14&type=Issues)) | @goelakash ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3Agoelakash+updated%3A2026-06-18..2026-12-14&type=Issues)) | @HaudinFlorence ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3AHaudinFlorence+updated%3A2026-06-18..2026-12-14&type=Issues)) | @jasongrout ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3Ajasongrout+updated%3A2026-06-18..2026-12-14&type=Issues)) | @jtpio ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3Ajtpio+updated%3A2026-06-18..2026-12-14&type=Issues)) | @krassowski ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3Akrassowski+updated%3A2026-06-18..2026-12-14&type=Issues)) | @The-Peacemaker ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3AThe-Peacemaker+updated%3A2026-06-18..2026-12-14&type=Issues)) | @VaibhavGaneriwala ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3AVaibhavGaneriwala+updated%3A2026-06-18..2026-12-14&type=Issues)) | @Yann-P ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3AYann-P+updated%3A2026-06-18..2026-12-14&type=Issues))
+
+<!-- <END NEW CHANGELOG ENTRY> -->
+
+## 7.7.0rc2
+
+([Full Changelog](https://github.com/jupyter/notebook/compare/@jupyter-notebook/application-extension@7.7.0-rc.1...32564a0719f8434ce1a384e07e2940d7855bc7a4))
+
+### Maintenance and upkeep improvements
+
+- Update to JupyterLab v4.7.0rc2 [#8163](https://github.com/jupyter/notebook/pull/8163) ([@jtpio](https://github.com/jtpio))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyter/notebook/graphs/contributors?from=2026-12-10&to=2026-12-14&type=c))
+
+@jtpio ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3Ajtpio+updated%3A2026-12-10..2026-12-14&type=Issues))
+
 ## 7.7.0rc1
 
 ([Full Changelog](https://github.com/jupyter/notebook/compare/@jupyter-notebook/application-extension@7.7.0-rc.0...7fff9dafc8040c5cc8b16934efcaa86dd66e2486))
@@ -154,8 +306,6 @@ See [our definition of contributors](https://github-activity.readthedocs.io/en/l
 ([GitHub contributors page for this release](https://github.com/jupyter/notebook/graphs/contributors?from=2026-12-04&to=2026-12-10&type=c))
 
 @azizu06 ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3Aazizu06+updated%3A2026-12-04..2026-12-10&type=Issues)) | @jtpio ([activity](https://github.com/search?q=repo%3Ajupyter%2Fnotebook+involves%3Ajtpio+updated%3A2026-12-04..2026-12-10&type=Issues))
-
-<!-- <END NEW CHANGELOG ENTRY> -->
 
 ## 7.7.0rc0
 
