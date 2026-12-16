@@ -31,7 +31,10 @@ import { IDocumentManager, renameDialog } from '@jupyterlab/docmanager';
 
 import { DocumentRegistry, DocumentWidget } from '@jupyterlab/docregistry';
 
-import { IFileBrowserFactory } from '@jupyterlab/filebrowser';
+import {
+  IDefaultFileBrowser,
+  IFileBrowserFactory,
+} from '@jupyterlab/filebrowser';
 
 import { IMainMenu } from '@jupyterlab/mainmenu';
 
@@ -276,12 +279,13 @@ const opener: JupyterFrontEndPlugin<void> = {
   description: 'A plugin to open documents in the main area.',
   autoStart: true,
   requires: [IRouter, IDocumentManager],
-  optional: [ISettingRegistry],
+  optional: [ISettingRegistry, IDefaultFileBrowser],
   activate: (
     app: JupyterFrontEnd,
     router: IRouter,
     docManager: IDocumentManager,
-    settingRegistry: ISettingRegistry | null
+    settingRegistry: ISettingRegistry | null,
+    defaultBrowser: IDefaultFileBrowser | null
   ): void => {
     const { commands, docRegistry } = app;
 
@@ -369,6 +373,13 @@ const opener: JupyterFrontEndPlugin<void> = {
             },
             kernelPreference
           );
+
+          if (defaultBrowser && !docManager.services.contents.driveName(file)) {
+            const { model } = defaultBrowser;
+            void model.restored.then(() =>
+              model.cd(`/${PathExt.dirname(file)}`)
+            );
+          }
 
           if (kernelPreference && widget) {
             const { sessionContext } = widget.context;

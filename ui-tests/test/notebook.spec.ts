@@ -29,6 +29,25 @@ test.describe('Notebook', () => {
     expect(href).toContain('/tree');
   });
 
+  test('New notebook should be created in the directory of the current notebook', async ({
+    page,
+    tmpPath,
+  }) => {
+    await page.goto(`notebooks/${tmpPath}/${NOTEBOOK}`);
+    await waitForKernelReady(page);
+
+    const [notebook] = await Promise.all([
+      page.waitForEvent('popup'),
+      page.menu.clickMenuItem('File>New>Notebook'),
+    ]);
+    await notebook.waitForSelector('.jp-NotebookPanel');
+
+    expect(decodeURIComponent(new URL(notebook.url()).pathname)).toEqual(
+      `/notebooks/${tmpPath}/Untitled.ipynb`
+    );
+    await notebook.close();
+  });
+
   test('Renaming the notebook should be possible', async ({
     page,
     tmpPath,
