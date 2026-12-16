@@ -8,6 +8,10 @@ updates:
       actions:
         patterns:
           - "*"
+    ignore:
+      # Dependabot reads the floating `v2` tag as a newer major version.
+      - dependency-name: 'jupyter-server/jupyter_releaser*'
+        versions: ['>= 2']
     cooldown:
       default-days: 7
   - package-ecosystem: 'pip'
