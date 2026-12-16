@@ -816,12 +816,19 @@ const title: JupyterFrontEndPlugin<void> = {
       }
 
       const h = document.createElement('h1');
-      h.textContent = current.title.label.replace(STRIP_IPYNB, '');
+      const titleLabel = current.title.label.replace(STRIP_IPYNB, '');
       node.appendChild(h);
       node.style.marginLeft = '10px';
       if (!docManager) {
+        h.textContent = titleLabel;
         return;
       }
+
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = titleLabel;
+      button.setAttribute('aria-description', trans.__('Rename File'));
+      h.appendChild(button);
 
       const isEnabled = () => {
         const { currentWidget } = shell;
@@ -879,7 +886,7 @@ const title: JupyterFrontEndPlugin<void> = {
           const newPath = current.context.path;
           const basename = PathExt.basename(newPath);
 
-          h.textContent = basename.replace(STRIP_IPYNB, '');
+          button.textContent = basename.replace(STRIP_IPYNB, '');
           if (!router) {
             return;
           }
@@ -901,7 +908,7 @@ const title: JupyterFrontEndPlugin<void> = {
         },
       });
 
-      node.onclick = async () => {
+      button.onclick = () => {
         void commands.execute(CommandIDs.rename);
       };
     };

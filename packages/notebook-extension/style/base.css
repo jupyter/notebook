@@ -224,7 +224,6 @@ body[data-notebook='notebooks']
 }
 
 #jp-title h1 {
-  cursor: pointer;
   font-size: 18px;
   margin: 0;
   font-weight: normal;
@@ -236,8 +235,26 @@ body[data-notebook='notebooks']
   white-space: nowrap;
 }
 
-#jp-title h1:hover {
+#jp-title button {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#jp-title button:hover {
   background: var(--jp-layout-color2);
+}
+
+#jp-title button:focus-visible {
+  outline-offset: -2px;
 }
 
 .jp-NotebookCheckpoint {
