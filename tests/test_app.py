@@ -20,6 +20,14 @@ def notebooks(jp_create_notebook, notebookapp):
     return nbpaths
 
 
+def test_file_url_prefix_opens_notebooks_directly():
+    # A file passed on the command line (``jupyter notebook foo.ipynb``) is
+    # recorded by Jupyter Server as ``file_to_run`` and opened in the browser
+    # under ``file_url_prefix``. It should open directly on the notebook page,
+    # not on the tree (file browser) page.
+    assert JupyterNotebookApp.file_url_prefix == "/notebooks"
+
+
 def test_notebook_app_flags_are_isolated():
     notebook_flags = {"custom-css", "expose-app-in-browser"}
 
@@ -39,7 +47,7 @@ def test_notebook_app_flags_reach_serverapp():
         ServerApp.clear_instance()
 
 
-async def test_notebook_handler(notebooks, jp_fetch):
+async def test_notebook_handler(notebooks, notebookapp, jp_fetch):
     for nbpath in notebooks:
         r = await jp_fetch("/", nbpath)
         assert r.code == 200
@@ -62,6 +70,15 @@ async def test_notebook_handler(notebooks, jp_fetch):
     NotebookHandler.redirect = redirect
     await jp_fetch("notebooks", "jlab_test_notebooks")
     assert redirected_url == "/a%40b/tree/jlab_test_notebooks"
+
+    # Non-notebook files opened via the notebooks route (e.g. passed on the
+    # command line) should be redirected to the edit page.
+    app: JupyterNotebookApp = notebookapp
+    with open(os.path.join(app.serverapp.root_dir, "foo.txt"), "w") as fid:
+        fid.write("hello")
+
+    await jp_fetch("notebooks", "foo.txt")
+    assert redirected_url == "/a%40b/edit/foo.txt"
 
 
 async def test_tree_handler(notebooks, notebookapp, jp_fetch):
