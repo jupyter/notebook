@@ -1395,6 +1395,9 @@ __metadata:
     "@jupyterlab/coreutils": ~6.7.0
     "@jupyterlab/docmanager": ~4.7.0
     "@jupyterlab/docregistry": ~4.7.0
+    "@jupyterlab/services": ~7.7.0
+    "@jupyterlab/settingregistry": ~4.7.0
+    "@jupyterlab/translation": ~4.7.0
     "@lumino/signaling": ^2.1.5
     rimraf: ^3.0.2
     typescript: ~5.9.3
@@ -1539,6 +1542,8 @@ __metadata:
     "@jupyterlab/application": ~4.7.0
     "@jupyterlab/apputils": ~4.8.0
     "@jupyterlab/coreutils": ~6.7.0
+    "@jupyterlab/docmanager": ~4.7.0
+    "@jupyterlab/docregistry": ~4.7.0
     "@jupyterlab/filebrowser": ~4.7.0
     "@jupyterlab/running": ~4.7.0
     "@jupyterlab/settingeditor": ~4.7.0
