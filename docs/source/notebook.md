@@ -359,6 +359,12 @@ to remember are the following:
 For the full list of available shortcuts, click {guilabel}`Help`,
 {guilabel}`Keyboard Shortcuts` in the notebook menus.
 
+Shortcuts are listed using the key names, so letter keys appear in uppercase.
+Unless {kbd}`Shift` is part of the shortcut, press the lowercase letter: for
+example, {kbd}`A` (insert a cell above) means pressing {kbd}`a` on its own.
+Keys separated by a comma are pressed one after the other, so {kbd}`D, D`
+(delete the selected cells) means pressing {kbd}`d` twice in a row.
+
 ## Searching
 
 Jupyter Notebook has an advanced built-in search plugin for finding text within a
