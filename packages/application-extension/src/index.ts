@@ -134,6 +134,11 @@ namespace CommandIDs {
   export const openTree = 'application:open-tree';
 
   /**
+   * Open the Settings Editor.
+   */
+  export const openSettings = 'settingeditor:open';
+
+  /**
    * Rename the current document
    */
   export const rename = 'application:rename';
@@ -465,11 +470,11 @@ const menuSpacer: JupyterFrontEndPlugin<void> = {
 };
 
 /**
- * Add commands to open the tree and running pages.
+ * Add commands to open other Notebook pages.
  */
 const pages: JupyterFrontEndPlugin<void> = {
   id: '@jupyter-notebook/application-extension:pages',
-  description: 'Add commands to open the tree and running pages.',
+  description: 'Add commands to open other Notebook pages.',
   autoStart: true,
   requires: [ITranslator],
   optional: [ICommandPalette],
@@ -511,6 +516,40 @@ const pages: JupyterFrontEndPlugin<void> = {
         },
       },
     });
+
+    if (
+      page === 'notebooks' &&
+      !PageConfig.Extension.isDisabled(
+        '@jupyterlab/settingeditor-extension:form-ui'
+      )
+    ) {
+      const trans = translator.load('jupyterlab');
+      app.commands.addCommand(CommandIDs.openSettings, {
+        label: trans.__('Settings Editor'),
+        execute: () => {
+          window.open(
+            URLExt.join(baseUrl, 'tree?settings'),
+            '_blank',
+            'noopener'
+          );
+        },
+        describedBy: {
+          args: {
+            type: 'object',
+            properties: {},
+          },
+        },
+      });
+    } else if (
+      page === 'tree' &&
+      new URLSearchParams(window.location.search).has('settings')
+    ) {
+      void app.started.then(() => {
+        if (app.commands.hasCommand(CommandIDs.openSettings)) {
+          return app.commands.execute(CommandIDs.openSettings);
+        }
+      });
+    }
 
     if (palette) {
       palette.addItem({
