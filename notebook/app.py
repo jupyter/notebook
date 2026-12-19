@@ -227,6 +227,7 @@ class NotebookHandler(NotebookBaseHandler):
 
 
 def custom_css_path(static_dir: str, config_dir: str) -> Path:
+    """Return the custom CSS path, preferring the user's configuration directory."""
     config_path = Path(config_dir) / "custom" / "custom.css"
     if config_path.is_file():
         return config_path
