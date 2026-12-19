@@ -226,6 +226,16 @@ class NotebookHandler(NotebookBaseHandler):
         return self.write(tpl)
 
 
+def custom_css_path(static_dir: str, config_dir: str) -> Path:
+    config_path = Path(config_dir) / "custom" / "custom.css"
+    if config_path.is_file():
+        return config_path
+    static_path_root = re.match(r"^(.*[\\/])static(?:[\\/]|$)", static_dir)
+    if static_path_root is not None:
+        return Path(static_path_root.group(1)) / "custom" / "custom.css"
+    return config_path
+
+
 class CustomCssHandler(NotebookBaseHandler):
     """A custom CSS handler."""
 
@@ -235,15 +245,9 @@ class CustomCssHandler(NotebookBaseHandler):
 
         self.set_header("Content-Type", "text/css")
         page_config = self.get_page_config()
-        custom_css_file = f"{page_config['jupyterConfigDir']}/custom/custom.css"
+        custom_css_file = custom_css_path(page_config["staticDir"], page_config["jupyterConfigDir"])
 
-        if not Path(custom_css_file).is_file():
-            static_path_root = re.match("^(.*?)static", page_config["staticDir"])
-            if static_path_root is not None:
-                custom_dir = static_path_root.groups()[0]
-                custom_css_file = f"{custom_dir}custom/custom.css"
-
-        with Path(custom_css_file).open() as css_f:
+        with custom_css_file.open() as css_f:
             return self.write(css_f.read())
 
 
