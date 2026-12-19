@@ -128,3 +128,33 @@ async def test_app(notebookapp):
     assert app.schemas_dir
     assert app.user_settings_dir
     assert app.workspaces_dir
+
+
+async def test_custom_css_handler(notebookapp, jp_fetch, monkeypatch, tmp_path):
+    config_dir = tmp_path / "config"
+    static_dir = tmp_path / "app" / "static"
+    monkeypatch.setattr("notebook.app.jupyter_config_dir", lambda: str(config_dir))
+    monkeypatch.setattr(notebookapp, "static_dir", str(static_dir))
+
+    # Falls back to the built-in package custom.css when no override exists.
+    r = await jp_fetch("custom", "custom.css")
+    assert r.code == 200
+    assert r.headers["Content-Type"].startswith("text/css")
+    assert "Placeholder for custom user CSS" in r.body.decode("utf-8")
+
+    # Serves UTF-8 custom.css from jupyterConfigDir when present.
+    user_css_dir = config_dir / "custom"
+    user_css_dir.mkdir(parents=True)
+    expected_css = "/* UTF-8 — custom */\nbody { color: red; }\n"
+    (user_css_dir / "custom.css").write_text(expected_css, encoding="utf-8")
+
+    r = await jp_fetch("custom", "custom.css")
+    assert r.code == 200
+    assert r.body.decode("utf-8") == expected_css
+
+    # Returns 404 instead of crashing if no custom.css candidate exists.
+    (user_css_dir / "custom.css").unlink()
+    monkeypatch.setattr("notebook.app.HERE", tmp_path / "missing_here")
+    with pytest.raises(HTTPClientError) as exc_info:
+        await jp_fetch("custom", "custom.css")
+    assert exc_info.value.code == 404
