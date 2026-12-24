@@ -230,6 +230,11 @@ class NotebookHandler(NotebookBaseHandler):
             model = await ensure_async(cm.get(path, content=False))
             if model["type"] != "notebook":
                 url = ujoin(self.base_url, "edit", url_escape(path))
+                # Preserve any query string (e.g. ?open-with=…) so that
+                # viewer-selection parameters survive the redirect.
+                query = self.request.query
+                if query:
+                    url = f"{url}?{query}"
                 self.log.debug(
                     "Redirecting %s to %s since path is not a notebook", self.request.path, url
                 )

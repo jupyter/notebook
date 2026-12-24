@@ -80,6 +80,11 @@ async def test_notebook_handler(notebooks, notebookapp, jp_fetch):
     await jp_fetch("notebooks", "foo.txt")
     assert redirected_url == "/a%40b/edit/foo.txt"
 
+    # Query parameters (e.g. ?open-with=…) must survive the redirect so that
+    # viewer-selection links remain functional after the fix for GH-7261.
+    await jp_fetch("notebooks", "foo.txt", params={"open-with": "Markdown Preview"})
+    assert redirected_url == "/a%40b/edit/foo.txt?open-with=Markdown+Preview"
+
 
 async def test_tree_handler(notebooks, notebookapp, jp_fetch):
     app: JupyterNotebookApp = notebookapp
