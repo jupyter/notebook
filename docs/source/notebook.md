@@ -263,6 +263,22 @@ _rich display_ capability.
 [Rich Output] example notebook
 ```
 
+#### Continuing after an expected error
+
+When teaching Python, you might want to show a traceback and then run a
+cell that corrects the mistake. To try this, enter `1 / 0` in one code cell
+and `1 / 2` in the next.
+
+1. Select the cell containing `1 / 0`.
+2. Choose {guilabel}`View` → {guilabel}`Right Sidebar` → {guilabel}`Show Notebook Tools`.
+3. Expand {guilabel}`Common Tools`. Under {guilabel}`Cell Tags`, click
+   {guilabel}`Add Tag`, type `raises-exception`, and press {kbd}`Enter`.
+4. Choose {guilabel}`Run` → {guilabel}`Run All Cells`.
+
+With the IPython kernel, the first cell displays a `ZeroDivisionError` and
+the next displays `0.5`. The tag applies to any error in the tagged cell.
+An error in an untagged cell still stops the run.
+
 ### Markdown cells
 
 You can document the computational process in a literate way, alternating
