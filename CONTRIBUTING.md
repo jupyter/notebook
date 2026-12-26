@@ -136,7 +136,7 @@ jlpm test
 
 The `test` script calls the Playwright test runner. You can pass additional arguments to `playwright` by appending parameters to the command. For example to run the test in headed mode, `jlpm test --headed`.
 
-Check out the [Playwright Command Line Reference](https://playwright.dev/docs/test-cli/) for more information about the available command line options.
+Check out the [Playwright Command Line Reference](https://playwright.dev/docs/test-cli) for more information about the available command line options.
 
 Running the end to end tests in headful mode will trigger something like the following:
 
