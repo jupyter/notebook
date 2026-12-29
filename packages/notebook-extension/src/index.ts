@@ -692,6 +692,45 @@ const scrollOutput: JupyterFrontEndPlugin<void> = {
 };
 
 /**
+ * Restore the classic notebook gesture for hiding an output completely.
+ *
+ * The output prompt overlay uses a single click to toggle scrolling. Handle a
+ * double click at the notebook level so the second gesture hides the output
+ * area instead of merely toggling scrolling back to its previous state.
+ */
+const collapseOutputOnDoubleClick: JupyterFrontEndPlugin<void> = {
+  id: '@jupyter-notebook/notebook-extension:collapse-output-on-double-click',
+  description: 'Collapse an output completely on a double click.',
+  autoStart: true,
+  requires: [INotebookTracker],
+  activate: (_app: JupyterFrontEnd, tracker: INotebookTracker) => {
+    const onDoubleClick = (event: MouseEvent): void => {
+      const target = event.target;
+      if (!(target instanceof Element)) {
+        return;
+      }
+      const overlay = target.closest('.jp-OutputArea-promptOverlay');
+      if (!overlay) {
+        return;
+      }
+
+      tracker.forEach(notebook => {
+        const cell = notebook.content.widgets.find(widget =>
+          widget.node.contains(overlay)
+        );
+        if (cell instanceof CodeCell) {
+          event.preventDefault();
+          event.stopPropagation();
+          cell.outputHidden = true;
+        }
+      });
+    };
+
+    document.addEventListener('dblclick', onDoubleClick, true);
+  },
+};
+
+/**
  * A plugin to add the NotebookTools to the side panel;
  */
 const notebookToolsWidget: JupyterFrontEndPlugin<void> = {
@@ -1066,6 +1105,7 @@ const plugins: JupyterFrontEndPlugin<any>[] = [
   notebookToolsWidget,
   overrideMenuItems,
   scrollOutput,
+  collapseOutputOnDoubleClick,
   tabIcon,
   trusted,
 ];
