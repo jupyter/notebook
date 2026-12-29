@@ -239,7 +239,6 @@ source = ["notebook"]
 
 [tool.mypy]
 files = "notebook"
-python_version = "3.11"
 strict = true
 enable_error_code = ["ignore-without-code", "redundant-expr", "truthy-bool"]
 warn_unreachable = true
