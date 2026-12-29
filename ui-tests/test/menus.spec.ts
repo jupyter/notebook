@@ -48,6 +48,24 @@ test.describe('Notebook Menus', () => {
     });
   });
 
+  test('Settings Editor opens without leaving the notebook', async ({
+    page,
+    tmpPath,
+  }) => {
+    await page.goto(`notebooks/${tmpPath}/${NOTEBOOK}`);
+    await expect(page.locator('.jp-Notebook')).toBeVisible();
+    const notebookURL = page.url();
+
+    const [settings] = await Promise.all([
+      page.context().waitForEvent('page'),
+      page.menu.clickMenuItem('Settings>Settings Editor'),
+    ]);
+
+    await expect(settings.locator('#setting-editor')).toBeVisible();
+    await expect(page).toHaveURL(notebookURL);
+    await expect(page.locator('.jp-Notebook')).toBeVisible();
+  });
+
   test('View menu should not have the Text Editor Syntax Highlighting entry', async ({
     page,
     tmpPath,
