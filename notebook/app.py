@@ -69,6 +69,7 @@ class NotebookBaseHandler(ExtensionHandlerJinjaMixin, ExtensionHandlerMixin, Jup
             "fullStaticUrl": ujoin(self.base_url, "static", self.name),
             "frontendUrl": ujoin(self.base_url, "/"),
             "exposeAppInBrowser": app.expose_app_in_browser,
+            "tabTitleSuffix": app.tab_title_suffix,
         }
 
         server_root = self.settings.get("server_root_dir", "")
@@ -273,6 +274,14 @@ class JupyterNotebookApp(NotebookConfigShimMixin, LabServerApp):  # type:ignore[
         config=True,
         help="""Whether custom CSS is loaded on the page.
         Defaults to True and custom CSS is loaded.
+        """,
+    )
+
+    tab_title_suffix = Unicode(
+        "",
+        config=True,
+        help="""Text appended to the browser tab title of every page, for example " (my-env)".
+        Useful to tell apart several Notebook servers running at the same time.
         """,
     )
 

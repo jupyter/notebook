@@ -30,6 +30,10 @@ and editing settings is similar for all the Jupyter applications.
 
 Custom CSS is loaded by default as was done with Jupyter Notebook 6. In the jupyter configuration directory, the `/.jupyter/custom/custom.css` file will be loaded unless the application is initialized with the `custom_css` flag with the argument set to `False` as in `--JupyterNotebookApp.custom_css=False`.
 
+### Adding a suffix to browser tab titles
+
+When several Notebook servers run at the same time, for example from different environments, the `tab_title_suffix` option appends a piece of text to the title of every browser tab opened by the server, as in `--JupyterNotebookApp.tab_title_suffix=" (my-env)"`.
+
 (configure-jupyter-server)=
 
 ## Jupyter server
