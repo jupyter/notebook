@@ -16,7 +16,8 @@ _version_regex = re.compile(
   (?P<minor>\d+)
   \.
   (?P<micro>\d+)
-  (?P<releaselevel>((a|b|rc|\.dev)))?
+  \.?
+  (?P<releaselevel>((a|b|rc|dev)))?
   (?P<serial>\d+)?
   """,
     re.VERBOSE,
