@@ -5,6 +5,11 @@
   "description": "Keyboard shortcuts for Jupyter Notebook",
   "jupyter.lab.shortcuts": [
     {
+      "command": "application:toggle-zen",
+      "keys": ["Alt Shift Z"],
+      "selector": "body"
+    },
+    {
       "command": "filemenu:close-and-cleanup",
       "keys": ["Ctrl Shift Q"],
       "selector": "#main"
