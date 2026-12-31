@@ -371,6 +371,27 @@ test.describe('Notebook', () => {
     await expect(toolbar).toBeVisible();
   });
 
+  test('Toggle Zen mode with the keyboard shortcut', async ({
+    page,
+    tmpPath,
+  }) => {
+    await page.goto(`notebooks/${tmpPath}/${NOTEBOOK}`);
+    await waitForKernelReady(page);
+
+    const topPanel = page.locator('#top-panel-wrapper');
+    await expect(topPanel).toBeVisible();
+    await page.locator('.jp-Cell').first().click();
+    await page.keyboard.press('Escape');
+
+    await page.keyboard.press('Alt+Shift+Z');
+    await expect(topPanel).toBeHidden();
+    await page.waitForFunction(() => document.fullscreenElement !== null);
+
+    await page.keyboard.press('Alt+Shift+Z');
+    await expect(topPanel).toBeVisible();
+    await page.waitForFunction(() => document.fullscreenElement === null);
+  });
+
   test('Toggle cell outputs with the O keyboard shortcut', async ({
     page,
     tmpPath,
