@@ -57,6 +57,23 @@ test.describe('Notebook', () => {
     expect(url).toContain(newNameStripped);
   });
 
+  test('Renaming a notebook keeps it open without a kernel on reload', async ({
+    page,
+    tmpPath,
+  }) => {
+    await page.goto(`notebooks/${tmpPath}/${NOTEBOOK}?kernel=none&extra=1`);
+    await expect(page.getByTitle('Switch kernel')).toHaveText('No Kernel');
+
+    await page.locator('#jp-title h1').click();
+    const dialog = page.locator('.jp-Dialog');
+    await dialog.locator('input').fill('renamed.ipynb');
+    await dialog.locator('.jp-mod-accept').click();
+
+    await expect(page).toHaveURL(/renamed\.ipynb\?kernel=none$/);
+    await page.reload();
+    await expect(page.getByTitle('Switch kernel')).toHaveText('No Kernel');
+  });
+
   // TODO: rewrite with page.notebook when fixed upstream in Galata
   // and usable in Jupyter Notebook without active tabs
   test('Outputs should be scrolled automatically', async ({
