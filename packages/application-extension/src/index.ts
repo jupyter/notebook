@@ -883,13 +883,17 @@ const title: JupyterFrontEndPlugin<void> = {
           if (!router) {
             return;
           }
-          const matches = router.current.path.match(DOCUMENT_PATTERN) ?? [];
+          const { path: currentPath, search } = router.current;
+          const matches = currentPath.match(DOCUMENT_PATTERN) ?? [];
           const [, route, path] = matches;
           if (!route || !path) {
             return;
           }
           const encoded = encodeURIComponent(newPath);
-          router.navigate(`/${route}/${encoded}`, {
+          const kernel = new URLSearchParams(search).get('kernel');
+          const query =
+            route === 'notebooks' && kernel === 'none' ? '?kernel=none' : '';
+          router.navigate(`/${route}/${encoded}${query}`, {
             skipRouting: true,
           });
         },
