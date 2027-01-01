@@ -19,7 +19,7 @@ import {
   showDialog,
 } from '@jupyterlab/apputils';
 
-import { Cell, CodeCell } from '@jupyterlab/cells';
+import { Cell, CodeCell, ICellModel, ICodeCellModel } from '@jupyterlab/cells';
 
 import { Time, URLExt } from '@jupyterlab/coreutils';
 
@@ -602,6 +602,7 @@ const scrollOutput: JupyterFrontEndPlugin<void> = {
   ) => {
     const autoScrollThreshold = 100;
     let autoScrollOutputs = true;
+    const autoScrolledModels = new WeakSet<ICodeCellModel>();
 
     // decide whether to scroll the output of the cell based on some heuristics
     const autoScroll = (cell: CodeCell) => {
@@ -616,6 +617,10 @@ const scrollOutput: JupyterFrontEndPlugin<void> = {
       if (scrolled !== undefined) {
         return;
       }
+      // auto-collapse at most once per execution
+      if (autoScrolledModels.has(cell.model)) {
+        return;
+      }
       const { node } = outputArea;
       const height = node.scrollHeight;
       const fontSize = parseFloat(node.style.fontSize.replace('px', ''));
@@ -623,10 +628,13 @@ const scrollOutput: JupyterFrontEndPlugin<void> = {
       // do not set via cell.outputScrolled = true, as this would
       // otherwise synchronize the scrolled state to the notebook metadata
       const scroll = height > lineHeight * autoScrollThreshold;
+      if (scroll) {
+        autoScrolledModels.add(cell.model);
+      }
       cell.toggleClass(SCROLLED_OUTPUTS_CLASS, scroll);
     };
 
-    const handlers: { [id: string]: () => void } = {};
+    const connectedCells = new WeakSet<CodeCell>();
 
     // outputs render asynchronously, so the height measured on a model
     // change can be stale: check again whenever the output area is resized
@@ -641,22 +649,56 @@ const scrollOutput: JupyterFrontEndPlugin<void> = {
     });
 
     const setAutoScroll = (cell: Cell) => {
-      if (cell.model.type === 'code') {
-        const codeCell = cell as CodeCell;
-        const id = codeCell.model.id;
-        autoScroll(codeCell);
-        if (handlers[id]) {
-          codeCell.outputArea.model.changed.disconnect(handlers[id]);
-        }
-        handlers[id] = () => autoScroll(codeCell);
-        codeCell.outputArea.model.changed.connect(handlers[id]);
-        const { node } = codeCell.outputArea;
-        if (!observedCells.has(node)) {
-          observedCells.set(node, codeCell);
-          resizeObserver.observe(node);
-          codeCell.disposed.connect(() => resizeObserver.unobserve(node));
-        }
+      if (cell.model.type !== 'code') {
+        return;
       }
+      const codeCell = cell as CodeCell;
+      if (connectedCells.has(codeCell)) {
+        return;
+      }
+      connectedCells.add(codeCell);
+      const { model, outputArea } = codeCell;
+      const outputAreaModel = outputArea.model;
+      const { node } = outputArea;
+      const onOutputChanged = (_sender: unknown, args: { type: string }) => {
+        if (args.type === 'clear' && model.executionState !== 'running') {
+          autoScrolledModels.delete(model);
+        }
+        autoScroll(codeCell);
+      };
+      const onStateChanged = (_sender: ICellModel, args: { name: string }) => {
+        if (
+          args.name === 'executionState' &&
+          model.executionState === 'running'
+        ) {
+          autoScrolledModels.delete(model);
+        }
+      };
+      const onMetadataChanged = (
+        _sender: ICellModel,
+        args: { key: string; newValue?: unknown }
+      ) => {
+        if (args.key === 'scrolled' && args.newValue === undefined) {
+          autoScrolledModels.add(model);
+        }
+      };
+      const onDisposed = () => {
+        outputAreaModel.changed.disconnect(onOutputChanged);
+        model.stateChanged.disconnect(onStateChanged);
+        model.metadataChanged.disconnect(onMetadataChanged);
+        codeCell.disposed.disconnect(onDisposed);
+        observedCells.delete(node);
+        resizeObserver.unobserve(node);
+      };
+      autoScroll(codeCell);
+      outputAreaModel.changed.connect(onOutputChanged);
+      model.stateChanged.connect(onStateChanged);
+      model.metadataChanged.connect(onMetadataChanged);
+      if (!observedCells.has(node)) {
+        observedCells.set(node, codeCell);
+        resizeObserver.observe(node);
+      }
+      codeCell.disposed.connect(onDisposed);
     };
 
     tracker.widgetAdded.connect((sender, notebook) => {

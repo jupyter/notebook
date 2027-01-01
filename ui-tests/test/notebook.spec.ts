@@ -100,6 +100,81 @@ test.describe('Notebook', () => {
     expect(await checkCell(1)).toBe(false);
   });
 
+  test('Outputs should not auto-collapse more than once per execution', async ({
+    page,
+    tmpPath,
+  }) => {
+    const notebook = 'autoscroll_once.ipynb';
+    const gateFile = 'autoscroll_continue';
+    await page.contents.uploadFile(
+      path.resolve(__dirname, `./notebooks/empty.ipynb`),
+      `${tmpPath}/${notebook}`
+    );
+    await page.goto(`notebooks/${tmpPath}/${notebook}`);
+
+    await waitForKernelReady(page);
+
+    const cell = page.locator('.jp-Notebook-cell').first();
+    const code = [
+      'import time',
+      'from pathlib import Path',
+      'from IPython.display import clear_output',
+      'print("1\\n" * 150, flush=True)',
+      'deadline = time.time() + 30',
+      `while not Path("${gateFile}").exists() and time.time() < deadline:`,
+      '    time.sleep(0.1)',
+      'clear_output(wait=True)',
+      'print("2\\n" * 150, flush=True)',
+      'print("done", flush=True)',
+    ].join('\n');
+
+    await page.evaluate((source) => {
+      const panel = (window as any).jupyterapp.shell.currentWidget;
+      panel.content.activeCell.model.sharedModel.setSource(source);
+    }, code);
+
+    // Execute the cell without awaiting completion so we can expand it
+    // mid-execution.
+    await page.evaluate(() => {
+      void (window as any).jupyterapp.commands.execute('notebook:run-cell');
+    });
+    await expect(cell.locator('.jp-InputArea-prompt')).toContainText('[*]');
+    await expect(cell).toHaveClass(/jp-mod-outputsScrolled/);
+
+    // Expand the cell mid-execution, then allow more output (and clear_output)
+    // in the same execution.
+    await page.evaluate(() =>
+      (window as any).jupyterapp.commands.execute(
+        'notebook:disable-output-scrolling'
+      )
+    );
+    await expect(cell).not.toHaveClass(/jp-mod-outputsScrolled/);
+    await expect(cell.locator('.jp-InputArea-prompt')).toContainText('[*]');
+
+    await page.contents.uploadContent('ok', 'text', `${tmpPath}/${gateFile}`);
+    await expect(cell.locator('.jp-InputArea-prompt')).toContainText('[1]', {
+      timeout: 30000,
+    });
+    await expect(cell.locator('.jp-Cell-outputArea')).toContainText('done');
+    await page.evaluate(
+      () =>
+        new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve))
+        )
+    );
+    await expect(cell).not.toHaveClass(/jp-mod-outputsScrolled/);
+
+    // Re-executing the cell resets the per-execution guard.
+    await page.evaluate(() =>
+      (window as any).jupyterapp.commands.execute('notebook:run-cell')
+    );
+    await expect(cell.locator('.jp-InputArea-prompt')).toContainText('[2]', {
+      timeout: 30000,
+    });
+    await expect(cell.locator('.jp-Cell-outputArea')).toContainText('done');
+    await expect(cell).toHaveClass(/jp-mod-outputsScrolled/);
+  });
+
   test('Enabling the debugger should open the debugger panel', async ({
     page,
     tmpPath,
